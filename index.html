@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HANAMI WORLD — Neo-Sakura 3D Athletic Parkour</title>
+  <title>HANAMI WORLD — Neo-Sakura 3D Open-World Athletic Parkour</title>
   <!-- Tailwind CSS for crisp AAA HUD & menus -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js r128 for 3D rendering -->
@@ -29,13 +29,12 @@
       z-index: 1;
     }
 
-    /* Glassmorphism AAA Panels */
     .glass-panel {
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 183, 197, 0.35);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 183, 197, 0.38);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .sakura-gradient-text {
@@ -66,54 +65,51 @@
       transition: all 0.18s ease;
     }
     .mode-btn.active {
-      background: linear-gradient(135deg, rgba(255, 94, 142, 0.35), rgba(251, 191, 36, 0.25));
+      background: linear-gradient(135deg, rgba(255, 94, 142, 0.38), rgba(251, 191, 36, 0.28));
       border-color: #ff8fab;
       box-shadow: 0 0 20px rgba(255, 143, 171, 0.45);
     }
 
     .char-card {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.75);
       border: 2px solid rgba(255, 255, 255, 0.14);
       transition: all 0.15s ease;
       position: relative;
     }
     .char-card.p1-selected {
       border-color: #38bdf8;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
       transform: translateY(-3px);
     }
     .char-card.p2-selected {
       border-color: #fb7185;
-      box-shadow: 0 0 20px rgba(251, 113, 133, 0.6);
+      box-shadow: 0 0 20px rgba(251, 113, 133, 0.65);
       transform: translateY(-3px);
     }
     .char-card.both-selected {
       border-color: #fde047;
-      box-shadow: 0 0 24px rgba(253, 224, 71, 0.75);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.8);
       transform: translateY(-3px);
     }
 
-    /* Dramatic Anime Speed Lines Overlay */
     #speed-lines {
       position: fixed; inset: 0; z-index: 5; pointer-events: none;
       opacity: 0; transition: opacity 0.18s ease;
       background: repeating-conic-gradient(
         from 0deg at 50% 50%,
         rgba(255, 255, 255, 0) 0deg 4deg,
-        rgba(255, 255, 255, 0.16) 4deg 5deg
+        rgba(255, 255, 255, 0.18) 4deg 5deg
       );
       mask-image: radial-gradient(circle at center, transparent 42%, black 85%);
       -webkit-mask-image: radial-gradient(circle at center, transparent 42%, black 85%);
     }
 
-    /* Impact Flash */
     #impact-flash {
       position: fixed; inset: 0; z-index: 6; pointer-events: none;
       background: radial-gradient(circle, rgba(255,240,245,0.85) 0%, rgba(255,143,171,0.35) 60%, transparent 100%);
       opacity: 0; transition: opacity 0.35s ease;
     }
 
-    /* Split Screen Divider */
     #split-divider {
       position: fixed; top: 0; bottom: 0; left: 50%; width: 4px;
       transform: translateX(-50%);
@@ -123,7 +119,6 @@
       display: none;
     }
 
-    /* Zone Banner Animation */
     @keyframes bannerSlide {
       0% { opacity: 0; transform: translate(-50%, -24px) scale(0.92); }
       15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -131,19 +126,18 @@
       100% { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
     }
     .zone-banner-anim {
-      animation: bannerSlide 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: bannerSlide 3.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Mobile Touch Controls */
     .touch-btn {
-      background: rgba(15, 23, 42, 0.55);
-      border: 2px solid rgba(255, 183, 197, 0.5);
+      background: rgba(15, 23, 42, 0.62);
+      border: 2px solid rgba(255, 183, 197, 0.55);
       backdrop-filter: blur(6px);
       border-radius: 9999px;
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; color: #fff;
-      active: scale(0.92);
     }
+    .touch-btn:active { transform: scale(0.92); background: rgba(255, 94, 142, 0.55); }
   </style>
 </head>
 <body>
@@ -157,13 +151,13 @@
 
   <!-- ==================== TITLE & LOBBY OVERLAY ==================== -->
   <div id="lobby-screen" class="fixed inset-0 z-20 flex flex-col items-center justify-between p-3 sm:p-5 overflow-y-auto"
-       style="background: radial-gradient(circle at 50% 25%, rgba(255,183,197,0.18), rgba(15,23,42,0.78) 72%);">
+       style="background: radial-gradient(circle at 50% 25%, rgba(255,183,197,0.18), rgba(15,23,42,0.82) 72%);">
 
     <!-- Top Header -->
     <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <span class="px-3 py-1 rounded-full text-xs font-extrabold tracking-widest bg-pink-500/30 border border-pink-300/50 text-pink-100">
-          NEO-SAKURA SKYLINE • 360M SUMMIT
+          NEO-SAKURA OPEN CITY • 6-STAGE SKY COURSE
         </span>
         <span id="best-time-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 border border-amber-300/40 text-amber-200 hidden">
           BEST: --:--.--
@@ -184,13 +178,13 @@
     <div class="w-full max-w-6xl flex flex-col items-center my-auto py-2 gap-3">
       <div class="text-center">
         <div class="text-xs sm:text-sm font-black tracking-[0.35em] text-pink-200 uppercase mb-0.5">
-          AAA 3D OPEN-WORLD ULTRA-HARD ATHLETIC PARKOUR
+          AAA 3D OPEN-WORLD ATHLETIC PARKOUR
         </div>
         <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight sakura-gradient-text leading-none">
           HANAMI WORLD
         </h1>
-        <p class="text-xs sm:text-sm text-pink-100/85 mt-1 font-medium">
-          Conquer the Impossible 360m Neo-Sakura Sky Gauntlet — Solo or 2-Player Local Co-op!
+        <p class="text-xs sm:text-sm text-pink-100/90 mt-1 font-medium">
+          Super-Fun High-Flying Parkour • Clear START & GOAL Guides • 1P Solo or 2P Local Co-op!
         </p>
       </div>
 
@@ -200,15 +194,15 @@
         <div class="glass-panel rounded-2xl p-3">
           <div class="text-[11px] font-extrabold tracking-widest text-pink-200 uppercase mb-2">GAME MODE</div>
           <div class="grid grid-cols-3 gap-2">
-            <button onclick="setGameMode('1P')" id="btn-mode-1P" class="mode-btn active rounded-xl py-2 px-2 text-center">
+            <button onclick="setGameMode('1P')" id="btn-mode-1P" class="mode-btn active rounded-xl py-2 px-2 text-center cursor-pointer">
               <div class="text-sm font-black">1P SOLO</div>
               <div class="text-[10px] text-slate-300">Full Screen</div>
             </button>
-            <button onclick="setGameMode('2P_SPLIT')" id="btn-mode-2P_SPLIT" class="mode-btn rounded-xl py-2 px-2 text-center">
+            <button onclick="setGameMode('2P_SPLIT')" id="btn-mode-2P_SPLIT" class="mode-btn rounded-xl py-2 px-2 text-center cursor-pointer">
               <div class="text-sm font-black">2P SPLIT</div>
               <div class="text-[10px] text-slate-300">Dual Cameras</div>
             </button>
-            <button onclick="setGameMode('2P_SAME')" id="btn-mode-2P_SAME" class="mode-btn rounded-xl py-2 px-2 text-center">
+            <button onclick="setGameMode('2P_SAME')" id="btn-mode-2P_SAME" class="mode-btn rounded-xl py-2 px-2 text-center cursor-pointer">
               <div class="text-sm font-black">2P SHARED</div>
               <div class="text-[10px] text-slate-300">No Split Screen</div>
             </button>
@@ -217,15 +211,15 @@
 
         <!-- Difficulty -->
         <div class="glass-panel rounded-2xl p-3">
-          <div class="text-[11px] font-extrabold tracking-widest text-amber-200 uppercase mb-2">DIFFICULTY</div>
+          <div class="text-[11px] font-extrabold tracking-widest text-amber-200 uppercase mb-2">DIFFICULTY MODE</div>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="setDifficulty('BRUTAL')" id="btn-diff-BRUTAL" class="mode-btn active rounded-xl py-2 px-3 text-center">
-              <div class="text-sm font-black text-pink-200">BRUTAL CHECKPOINTS</div>
-              <div class="text-[10px] text-slate-300">Save at Major Sky Zones</div>
+            <button onclick="setDifficulty('FUN')" id="btn-diff-FUN" class="mode-btn active rounded-xl py-2 px-3 text-center cursor-pointer">
+              <div class="text-sm font-black text-emerald-300">FUN MODE (DEFAULT)</div>
+              <div class="text-[10px] text-slate-300">Super Jump • Wide Forgiving Platforms</div>
             </button>
-            <button onclick="setDifficulty('IMPOSSIBLE')" id="btn-diff-IMPOSSIBLE" class="mode-btn rounded-xl py-2 px-3 text-center">
-              <div class="text-sm font-black text-amber-300">IMPOSSIBLE ONE!!</div>
-              <div class="text-[10px] text-slate-300">Zero Checkpoints • Pure Pain</div>
+            <button onclick="setDifficulty('PRO')" id="btn-diff-PRO" class="mode-btn rounded-xl py-2 px-3 text-center cursor-pointer">
+              <div class="text-sm font-black text-amber-300">PRO MODE</div>
+              <div class="text-[10px] text-slate-300">Faster Obstacles • Exciting Challenge</div>
             </button>
           </div>
         </div>
@@ -239,78 +233,109 @@
           </div>
           <div class="flex items-center gap-3 text-xs font-black">
             <span id="p1-ready-badge" class="px-2.5 py-1 rounded-lg bg-sky-500/25 border border-sky-400/60 text-sky-200">
-              P1: T.KOI (SELECTING)
+              P1: T.KOI
             </span>
             <span id="p2-ready-badge" class="px-2.5 py-1 rounded-lg bg-rose-500/25 border border-rose-400/60 text-rose-200 hidden">
-              P2: HANAMI (SELECTING)
+              P2: HANAMI
             </span>
           </div>
         </div>
 
-        <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-          <!-- Populated dynamically by JS -->
-        </div>
+        <div id="char-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
       </div>
 
       <!-- Launch Button -->
       <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
         <button id="btn-start-game" onclick="startGame()" class="aaa-btn rounded-2xl px-10 py-3.5 text-lg sm:text-xl uppercase tracking-wider cursor-pointer">
-          ENTER HANAMI WORLD — ONE!!
+          PLAY HANAMI WORLD! ▶
         </button>
       </div>
     </div>
 
     <!-- Bottom Controls Bar -->
     <div class="w-full max-w-6xl glass-panel rounded-xl px-4 py-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-slate-200">
-      <span><b class="text-sky-300">P1:</b> WASD / L-Stick • <b>Space / ✕</b> Jump/2xJump/Wall-Kick • <b>Shift / ○</b> Air-Dash • <b>F / □</b> Slam • <b>R / △</b> Respawn • <b>Q/E / R-Stick</b> Cam</span>
-      <span><b class="text-rose-300">P2:</b> Arrows / Pad2 • <b>Enter / ✕</b> Jump • <b>/ / ○</b> Dash • <b>. / □</b> Slam • <b>Bksp / △</b> Respawn • <b>J/L / R-Stick</b> Cam</span>
+      <span><b class="text-sky-300">P1:</b> WASD / L-Stick • <b>Space / ✕</b> Jump & Double-Jump • <b>Shift / ○ / R2</b> Air-Dash • <b>R / △</b> Checkpoint • <b>Q/E / Mouse / R-Stick</b> Cam</span>
+      <span><b class="text-rose-300">P2:</b> Arrows / Pad2 • <b>Enter / RCtrl / ✕</b> Jump • <b>RShift / ○ / R2</b> Dash • <b>Bksp / △</b> Checkpoint • <b>T / L1+R1</b> Warp</span>
     </div>
   </div>
 
   <!-- ==================== IN-GAME HUD ==================== -->
   <div id="hud-overlay" class="fixed inset-0 z-10 pointer-events-none hidden">
-    <!-- Top Center Bar: Timer, Mode, Altitude -->
-    <div class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 sm:gap-3 pointer-events-auto">
-      <div class="glass-panel rounded-2xl px-4 py-1.5 flex items-center gap-4">
-        <div class="text-center">
-          <div class="text-[9px] font-bold tracking-widest text-pink-200 uppercase">TIME</div>
-          <div id="hud-timer" class="text-base sm:text-lg font-black tabular-nums leading-tight">00:00.00</div>
+
+    <!-- P1 Top Compass & Waypoint Tracker -->
+    <div id="compass-p1" class="fixed top-2.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 pointer-events-none z-10">
+      <div class="glass-panel rounded-2xl px-3.5 py-1.5 flex items-center gap-3">
+        <!-- Rotating Arrow -->
+        <div class="w-7 h-7 rounded-full bg-emerald-500/25 border border-emerald-400/60 flex items-center justify-center">
+          <div id="compass-arrow-p1" class="text-emerald-300 text-base font-black leading-none" style="transform: rotate(0deg);">▲</div>
         </div>
-        <div class="w-px h-6 bg-white/15"></div>
-        <div class="text-center">
-          <div class="text-[9px] font-bold tracking-widest text-amber-200 uppercase">FALLS</div>
-          <div id="hud-falls" class="text-base sm:text-lg font-black tabular-nums leading-tight text-amber-300">0</div>
-        </div>
-        <div class="w-px h-6 bg-white/15"></div>
-        <div class="text-center">
-          <div class="text-[9px] font-bold tracking-widest text-sky-200 uppercase">ZONE</div>
-          <div id="hud-zone-short" class="text-xs sm:text-sm font-black text-sky-200 leading-tight">HUB (0m)</div>
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-2 text-xs font-black">
+            <span id="compass-cp-p1" class="text-emerald-300">▶ NEXT CP: 18m</span>
+            <span class="text-white/30">|</span>
+            <span id="compass-goal-p1" class="text-amber-300">★ GOAL: 160m</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="compass-stage-p1" class="text-[10px] font-extrabold text-pink-200">STAGE 0 / 6</span>
+            <div class="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="compass-bar-p1" class="h-full bg-gradient-to-r from-emerald-400 via-pink-400 to-amber-300 transition-all duration-200" style="width: 5%"></div>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
 
-      <button onclick="togglePause()" class="glass-panel rounded-xl px-3 py-2 text-xs font-black hover:bg-white/15 transition cursor-pointer">
+    <!-- P2 Top Compass (Visible in 2P Split Mode on Right Half) -->
+    <div id="compass-p2" class="fixed top-2.5 left-[75%] -translate-x-1/2 flex flex-col items-center gap-1 pointer-events-none z-10 hidden">
+      <div class="glass-panel rounded-2xl px-3.5 py-1.5 flex items-center gap-3">
+        <div class="w-7 h-7 rounded-full bg-rose-500/25 border border-rose-400/60 flex items-center justify-center">
+          <div id="compass-arrow-p2" class="text-rose-300 text-base font-black leading-none" style="transform: rotate(0deg);">▲</div>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-2 text-xs font-black">
+            <span id="compass-cp-p2" class="text-emerald-300">▶ NEXT CP: 18m</span>
+            <span class="text-white/30">|</span>
+            <span id="compass-goal-p2" class="text-amber-300">★ GOAL: 160m</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="compass-stage-p2" class="text-[10px] font-extrabold text-rose-200">STAGE 0 / 6</span>
+            <div class="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="compass-bar-p2" class="h-full bg-gradient-to-r from-rose-400 to-amber-300 transition-all duration-200" style="width: 5%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Right Utility Bar (Timer, Coins, Pause) -->
+    <div class="fixed top-2.5 right-3 flex items-center gap-2 pointer-events-auto z-20">
+      <div class="glass-panel rounded-xl px-3 py-1.5 hidden sm:flex items-center gap-3 text-xs font-black">
+        <span id="hud-timer" class="tabular-nums text-white">00:00.00</span>
+        <span class="text-white/25">|</span>
+        <span id="hud-coins" class="text-pink-300">🌸 0</span>
+      </div>
+      <button onclick="togglePause()" class="glass-panel rounded-xl px-3 py-1.5 text-xs font-black hover:bg-white/15 transition cursor-pointer">
         PAUSE (ESC)
       </button>
     </div>
 
     <!-- P1 Status Card (Bottom Left) -->
-    <div id="hud-p1" class="absolute bottom-4 left-4 glass-panel rounded-2xl p-3 min-w-[175px]">
+    <div id="hud-p1" class="fixed bottom-4 left-4 glass-panel rounded-2xl p-3 min-w-[180px]">
       <div class="flex items-center justify-between gap-2 mb-1">
         <span id="hud-p1-name" class="text-sm font-black text-sky-300">P1 • T.KOI</span>
         <span id="hud-p1-alt" class="text-sm font-black tabular-nums text-white">0m</span>
       </div>
-      <!-- Dash Gauge -->
       <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-1">
         <div id="hud-p1-dash" class="h-full bg-gradient-to-r from-sky-400 to-amber-300 transition-all duration-75" style="width:100%"></div>
       </div>
       <div class="flex justify-between text-[10px] text-slate-300 font-bold">
-        <span>AIR-DASH</span>
-        <span id="hud-p1-cp" class="text-pink-300">CP: HUB</span>
+        <span>AIR-DASH (SHIFT/○)</span>
+        <span id="hud-p1-cp" class="text-emerald-300">START</span>
       </div>
     </div>
 
     <!-- P2 Status Card (Bottom Right) -->
-    <div id="hud-p2" class="absolute bottom-4 right-4 glass-panel rounded-2xl p-3 min-w-[175px] hidden">
+    <div id="hud-p2" class="fixed bottom-4 right-4 glass-panel rounded-2xl p-3 min-w-[180px] hidden">
       <div class="flex items-center justify-between gap-2 mb-1">
         <span id="hud-p2-name" class="text-sm font-black text-rose-300">P2 • HANAMI</span>
         <span id="hud-p2-alt" class="text-sm font-black tabular-nums text-white">0m</span>
@@ -319,35 +344,24 @@
         <div id="hud-p2-dash" class="h-full bg-gradient-to-r from-rose-400 to-amber-300 transition-all duration-75" style="width:100%"></div>
       </div>
       <div class="flex justify-between text-[10px] text-slate-300 font-bold">
-        <span>AIR-DASH</span>
-        <span id="hud-p2-cp" class="text-pink-300">CP: HUB</span>
+        <span>AIR-DASH (RSHIFT/○)</span>
+        <span id="hud-p2-cp" class="text-emerald-300">START</span>
       </div>
-    </div>
-
-    <!-- Vertical Altitude Progress Bar (Right Side) -->
-    <div class="absolute right-3 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1">
-      <div class="text-[10px] font-black text-amber-300">360m</div>
-      <div class="w-3 h-48 glass-panel rounded-full relative overflow-hidden p-0.5">
-        <div id="alt-bar-p1" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-sky-500 via-pink-400 to-amber-300 rounded-full transition-all duration-150" style="height: 2%"></div>
-        <div id="alt-marker-p2" class="absolute left-0 right-0 h-1.5 bg-rose-400 rounded-full hidden" style="bottom: 2%"></div>
-      </div>
-      <div class="text-[10px] font-black text-slate-300">0m</div>
     </div>
 
     <!-- Same-Screen Tether Hint -->
-    <div id="tether-hint" class="absolute bottom-20 left-1/2 -translate-x-1/2 glass-panel rounded-full px-4 py-1 text-xs font-extrabold text-amber-200 hidden">
-      2P SHARED CAM • Press <span class="text-white">T</span> or <span class="text-white">L1+R1</span> to Warp Together!
+    <div id="tether-hint" class="fixed bottom-20 left-1/2 -translate-x-1/2 glass-panel rounded-full px-4 py-1 text-xs font-extrabold text-amber-200 hidden">
+      2P SHARED CAM • Press <span class="text-white">T</span> or <span class="text-white">L1+R1</span> to Warp to Partner!
     </div>
 
-    <!-- Zone Notification Banner -->
+    <!-- Zone / Checkpoint Notification Banner -->
     <div id="zone-banner" class="fixed top-20 left-1/2 -translate-x-1/2 glass-panel rounded-2xl px-8 py-3 text-center hidden z-20">
-      <div id="zone-banner-sub" class="text-[11px] font-extrabold tracking-[0.3em] text-pink-300 uppercase">ENTERING ZONE</div>
-      <div id="zone-banner-title" class="text-2xl sm:text-3xl font-black sakura-gradient-text">SAKURA ROOFTOP RUN</div>
+      <div id="zone-banner-sub" class="text-[11px] font-extrabold tracking-[0.3em] text-emerald-300 uppercase">CHECKPOINT REACHED</div>
+      <div id="zone-banner-title" class="text-2xl sm:text-3xl font-black sakura-gradient-text">STAGE 1: SAKURA ROOFTOPS</div>
     </div>
 
-    <!-- Mobile Touch Controls (shown on touch devices) -->
-    <div id="mobile-controls" class="fixed inset-x-0 bottom-20 px-4 flex justify-between items-end pointer-events-none hidden">
-      <!-- D-Pad -->
+    <!-- Mobile / iPad Touch Controls (Toggleable in Pause Menu) -->
+    <div id="mobile-controls" class="fixed inset-x-0 bottom-24 px-4 flex justify-between items-end pointer-events-none hidden">
       <div class="grid grid-cols-3 gap-1.5 pointer-events-auto">
         <div></div>
         <button class="touch-btn w-12 h-12" data-touch="up">▲</button>
@@ -356,7 +370,6 @@
         <button class="touch-btn w-12 h-12" data-touch="down">▼</button>
         <button class="touch-btn w-12 h-12" data-touch="right">▶</button>
       </div>
-      <!-- Action Buttons -->
       <div class="flex gap-2 pointer-events-auto">
         <button class="touch-btn w-14 h-14 text-xs bg-amber-500/40" data-touch="dash">DASH</button>
         <button class="touch-btn w-16 h-16 text-sm bg-pink-500/50" data-touch="jump">JUMP</button>
@@ -367,7 +380,7 @@
   <!-- ==================== PAUSE MENU ==================== -->
   <div id="pause-menu" class="fixed inset-0 z-30 flex items-center justify-center p-4 hidden"
        style="background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(10px);">
-    <div class="glass-panel rounded-3xl p-6 w-full max-w-md flex flex-col gap-3">
+    <div class="glass-panel rounded-3xl p-6 w-full max-w-md flex flex-col gap-3 max-h-[92vh] overflow-y-auto">
       <h2 class="text-3xl font-black text-center sakura-gradient-text">PAUSED</h2>
 
       <button onclick="togglePause()" class="aaa-btn rounded-xl py-3 text-base cursor-pointer">RESUME</button>
@@ -376,28 +389,32 @@
       <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
         <div class="text-[10px] font-extrabold tracking-widest text-pink-200 uppercase mb-2">LIVE CAMERA / PLAYER MODE</div>
         <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="switchModeLive('1P')" class="mode-btn rounded-lg py-2 text-xs font-black" id="pause-mode-1P">1P SOLO</button>
-          <button onclick="switchModeLive('2P_SPLIT')" class="mode-btn rounded-lg py-2 text-xs font-black" id="pause-mode-2P_SPLIT">2P SPLIT</button>
-          <button onclick="switchModeLive('2P_SAME')" class="mode-btn rounded-lg py-2 text-xs font-black" id="pause-mode-2P_SAME">2P SHARED</button>
+          <button onclick="switchModeLive('1P')" class="mode-btn rounded-lg py-2 text-xs font-black cursor-pointer" id="pause-mode-1P">1P SOLO</button>
+          <button onclick="switchModeLive('2P_SPLIT')" class="mode-btn rounded-lg py-2 text-xs font-black cursor-pointer" id="pause-mode-2P_SPLIT">2P SPLIT</button>
+          <button onclick="switchModeLive('2P_SAME')" class="mode-btn rounded-lg py-2 text-xs font-black cursor-pointer" id="pause-mode-2P_SAME">2P SHARED</button>
         </div>
       </div>
 
-      <!-- Audio Controls -->
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="toggleMusic()" id="btn-toggle-music" class="mode-btn active rounded-xl py-2.5 text-xs font-black cursor-pointer">MUSIC: ON</button>
-        <button onclick="toggleSFX()" id="btn-toggle-sfx" class="mode-btn active rounded-xl py-2.5 text-xs font-black cursor-pointer">SFX: ON</button>
-      </div>
-
-      <!-- Fast Travel Warps -->
+      <!-- Difficulty Switch -->
       <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-        <div class="text-[10px] font-extrabold tracking-widest text-amber-200 uppercase mb-2">FAST TRAVEL (PRACTICE)</div>
-        <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
-          <button onclick="warpToZone(0)" class="mode-btn rounded-lg py-1.5 cursor-pointer">0: City Hub (0m)</button>
-          <button onclick="warpToZone(1)" class="mode-btn rounded-lg py-1.5 cursor-pointer">1: Rooftops (15m)</button>
-          <button onclick="warpToZone(2)" class="mode-btn rounded-lg py-1.5 cursor-pointer">2: Glass Abyss (78m)</button>
-          <button onclick="warpToZone(3)" class="mode-btn rounded-lg py-1.5 cursor-pointer">3: Torii Spire (158m)</button>
-          <button onclick="warpToZone(4)" class="mode-btn rounded-lg py-1.5 col-span-2 cursor-pointer text-amber-300">4: Celestial Summit (248m)</button>
+        <div class="text-[10px] font-extrabold tracking-widest text-amber-200 uppercase mb-2">DIFFICULTY</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="setDifficultyLive('FUN')" class="mode-btn rounded-lg py-2 text-xs font-black cursor-pointer" id="pause-diff-FUN">FUN MODE</button>
+          <button onclick="setDifficultyLive('PRO')" class="mode-btn rounded-lg py-2 text-xs font-black cursor-pointer" id="pause-diff-PRO">PRO MODE</button>
         </div>
+      </div>
+
+      <!-- Audio & Touch Controls -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="toggleMusic()" id="btn-toggle-music" class="mode-btn active rounded-xl py-2 text-xs font-black cursor-pointer">MUSIC: ON</button>
+        <button onclick="toggleSFX()" id="btn-toggle-sfx" class="mode-btn active rounded-xl py-2 text-xs font-black cursor-pointer">SFX: ON</button>
+        <button onclick="toggleTouchUI()" id="btn-toggle-touch" class="mode-btn rounded-xl py-2 text-xs font-black cursor-pointer">TOUCH: OFF</button>
+      </div>
+
+      <!-- Quick Warps -->
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="warpToStart()" class="mode-btn rounded-xl py-2.5 text-xs font-black text-emerald-300 cursor-pointer">WARP TO START</button>
+        <button onclick="respawnAllAtCheckpoint()" class="mode-btn rounded-xl py-2.5 text-xs font-black text-sky-300 cursor-pointer">LAST CHECKPOINT</button>
       </div>
 
       <button onclick="returnToLobby()" class="rounded-xl py-2.5 text-xs font-extrabold bg-rose-500/25 border border-rose-400/50 text-rose-200 hover:bg-rose-500/40 transition cursor-pointer">
@@ -408,24 +425,25 @@
 
   <!-- ==================== VICTORY OVERLAY ==================== -->
   <div id="victory-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-4 hidden"
-       style="background: radial-gradient(circle, rgba(255,183,197,0.35), rgba(15,23,42,0.88));">
+       style="background: radial-gradient(circle, rgba(255,183,197,0.38), rgba(15,23,42,0.88));">
     <div class="glass-panel rounded-3xl p-7 w-full max-w-lg text-center flex flex-col items-center gap-4">
-      <div class="text-xs font-black tracking-[0.35em] text-amber-300 uppercase">CELESTIAL SAKURA SUMMIT CONQUERED</div>
-      <h2 class="text-4xl sm:text-5xl font-black sakura-gradient-text">IMPOSSIBLE ONE!!</h2>
-      <p id="victory-winner" class="text-lg font-bold text-pink-100">T.KOI REACHED THE 360M CROWN SHRINE!</p>
+      <div class="text-xs font-black tracking-[0.35em] text-amber-300 uppercase">GOLDEN SAKURA CROWN SHRINE REACHED!</div>
+      <h2 class="text-4xl sm:text-5xl font-black sakura-gradient-text">★ GOAL! FINISH ★</h2>
+      <p id="victory-winner" class="text-lg font-bold text-pink-100">P1 • T.KOI CONQUERED HANAMI WORLD!</p>
       <div class="grid grid-cols-2 gap-4 w-full bg-white/5 rounded-2xl p-4 border border-white/15">
         <div>
-          <div class="text-xs text-slate-300 font-bold">FINAL TIME</div>
+          <div class="text-xs text-slate-300 font-bold">FINISH TIME</div>
           <div id="victory-time" class="text-2xl font-black text-amber-300 tabular-nums">00:00.00</div>
         </div>
         <div>
-          <div class="text-xs text-slate-300 font-bold">TOTAL FALLS</div>
-          <div id="victory-falls" class="text-2xl font-black text-pink-300 tabular-nums">0</div>
+          <div class="text-xs text-slate-300 font-bold">SAKURA RINGS</div>
+          <div id="victory-coins" class="text-2xl font-black text-pink-300 tabular-nums">🌸 0</div>
         </div>
       </div>
-      <div class="flex gap-3 w-full">
-        <button onclick="restartRun()" class="aaa-btn flex-1 rounded-xl py-3 text-base cursor-pointer">PLAY AGAIN</button>
-        <button onclick="returnToLobby()" class="mode-btn flex-1 rounded-xl py-3 text-sm font-black cursor-pointer">LOBBY</button>
+      <div class="flex flex-wrap gap-2.5 w-full">
+        <button onclick="restartRun()" class="aaa-btn flex-1 rounded-xl py-3 text-sm cursor-pointer">REPLAY COURSE</button>
+        <button onclick="continueFreeRoam()" class="mode-btn flex-1 rounded-xl py-3 text-sm font-black text-emerald-300 cursor-pointer">FREE ROAM</button>
+        <button onclick="returnToLobby()" class="mode-btn w-full rounded-xl py-2.5 text-xs font-black cursor-pointer">CHARACTER SELECT</button>
       </div>
     </div>
   </div>
@@ -433,82 +451,84 @@
   <script>
   /**
    * ============================================================================
-   * HANAMI WORLD — AAA 3D Open-World Athletic Parkour Game
-   * Built with Three.js r128, Web Audio API, and HTML5 Gamepad API (PS5 DualSense)
+   * HANAMI WORLD — Upgraded Super-Fun 3D Open-World Athletic Parkour Game
+   * Three.js r128 • Web Audio API • HTML5 Gamepad API (PS5 DualSense)
    * ============================================================================
    */
 
-  // ==================== 1. CHARACTER ROSTER ====================
+  // ==================== 1. CHARACTER ROSTER (7 DISTINCT ATHLETES) ====================
   const CHARACTERS = [
     {
       id: 'tkoi', name: 'T.Koi', role: 'Adult Male',
       scale: 1.22,
-      jacket: 0x1e293b, accent: 0xfbbf24, pants: 0x0f172a, skin: 0xf5cfa0, hair: 0x111827,
+      jacket: 0x1e3a8a, accent: 0xfbbf24, pants: 0x0f172a, skin: 0xf5cfa0, hair: 0x111827,
       trailColor: 0xfbbf24, style: 'shades',
-      badge: '#fbbf24', desc: 'Tallest Legend • Gold Aura'
+      badge: '#fbbf24', desc: 'Tall Athletic • Navy/Gold'
     },
     {
       id: 'hanami', name: 'Hanami', role: 'Girl',
       scale: 0.98,
-      jacket: 0xff8fab, accent: 0xffffff, pants: 0x334155, skin: 0xffe0c8, hair: 0x4a1d32,
-      trailColor: 0xffb7c5, style: 'ribbons',
-      badge: '#ff8fab', desc: 'Sakura Runner • Petal Trail'
+      jacket: 0xff8fab, accent: 0xffffff, pants: 0x334155, skin: 0xffe0c8, hair: 0x5c1d3c,
+      trailColor: 0xffb7c5, style: 'twintails',
+      badge: '#ff8fab', desc: 'Sakura Pink • Twin-Tails'
     },
     {
       id: 'aisei', name: 'Aisei', role: 'Boy',
       scale: 1.0,
-      jacket: 0x2563eb, accent: 0x38bdf8, pants: 0x1e293b, skin: 0xf8d4b0, hair: 0x0f172a,
-      trailColor: 0x38bdf8, style: 'spiky',
-      badge: '#38bdf8', desc: 'Cobalt Sprinter • Bolt Trail'
+      jacket: 0x06b6d4, accent: 0xffffff, pants: 0x1e293b, skin: 0xf8d4b0, hair: 0x0f172a,
+      trailColor: 0x22d3ee, style: 'cap',
+      badge: '#22d3ee', desc: 'Cyan Hoodie • Baseball Cap'
     },
     {
       id: 'fuki', name: 'Fuki', role: 'Girl',
       scale: 0.97,
-      jacket: 0x10b981, accent: 0xa7f3d0, pants: 0x064e3b, skin: 0xffe2c6, hair: 0x065f46,
-      trailColor: 0x34d399, style: 'ponytail',
-      badge: '#34d399', desc: 'Emerald Parkour • Wind Trail'
+      jacket: 0xa855f7, accent: 0xfde047, pants: 0x3b0764, skin: 0xffe2c6, hair: 0x4c1d95,
+      trailColor: 0xc084fc, style: 'starhair',
+      badge: '#c084fc', desc: 'Lavender Jacket • Star Pin'
     },
     {
       id: 'yayoi', name: 'Yayoi', role: 'Boy',
       scale: 1.02,
-      jacket: 0xf59e0b, accent: 0xfef08a, pants: 0x292524, skin: 0xf5cba7, hair: 0x451a03,
-      trailColor: 0xfde047, style: 'visor',
-      badge: '#f59e0b', desc: 'Solar Streetwear • Spark Trail'
+      jacket: 0x10b981, accent: 0xfbbf24, pants: 0x064e3b, skin: 0xf5cba7, hair: 0x14532d,
+      trailColor: 0x34d399, style: 'spiky',
+      badge: '#34d399', desc: 'Emerald & Gold • Spiky Hair'
     },
     {
       id: 'fumio', name: 'Fumio', role: 'Boy',
       scale: 1.04,
-      jacket: 0xdc2626, accent: 0x18181b, pants: 0x18181b, skin: 0xf3caa0, hair: 0x1c1917,
-      trailColor: 0xf87171, style: 'scarf',
-      badge: '#f87171', desc: 'Crimson Dash • Ember Trail'
+      jacket: 0xef4444, accent: 0xf97316, pants: 0x18181b, skin: 0xf3caa0, hair: 0x1c1917,
+      trailColor: 0xf97316, style: 'headband',
+      badge: '#f97316', desc: 'Red/Orange Track • Headband'
     },
     {
       id: 'himari', name: 'Himari', role: 'Girl',
       scale: 0.96,
-      jacket: 0xa855f7, accent: 0xfde047, pants: 0x3b0764, skin: 0xffe4cc, hair: 0x713f12,
-      trailColor: 0xe879f9, style: 'star',
-      badge: '#c084fc', desc: 'Radiant Star • Sun-Petal Trail'
+      jacket: 0xfacc15, accent: 0xffffff, pants: 0x854d0e, skin: 0xffe4cc, hair: 0x713f12,
+      trailColor: 0xfef08a, style: 'bow',
+      badge: '#facc15', desc: 'Sunny Yellow • Hair Bow'
     }
   ];
 
   // ==================== 2. GLOBAL STATE ====================
   const STATE = {
-    screen: 'LOBBY', // 'LOBBY' | 'PLAYING' | 'PAUSED' | 'VICTORY'
-    mode: '1P',      // '1P' | '2P_SPLIT' | '2P_SAME'
-    difficulty: 'BRUTAL', // 'BRUTAL' | 'IMPOSSIBLE'
+    screen: 'LOBBY',     // 'LOBBY' | 'PLAYING' | 'PAUSED' | 'VICTORY'
+    mode: '1P',          // '1P' | '2P_SPLIT' | '2P_SAME'
+    difficulty: 'FUN',   // 'FUN' | 'PRO'
     p1CharIdx: 0,
     p2CharIdx: 1,
     p1Ready: false,
     p2Ready: false,
     timer: 0,
-    falls: 0,
+    coins: 0,
+    freeRoam: false,
     musicEnabled: true,
     sfxEnabled: true,
+    touchEnabled: false,
     bestTime: null
   };
 
   try {
-    const saved = localStorage.getItem('hanami_world_best_time');
+    const saved = localStorage.getItem('hanami_world_best_v2');
     if (saved) STATE.bestTime = parseFloat(saved);
   } catch (e) {}
 
@@ -528,42 +548,39 @@
         this.startBGM();
       } catch (e) {}
     },
-    // Uplifting Japanese Yo-scale / Pentatonic Synth-Orchestral BGM
     startBGM() {
       if (this.bgmInterval) clearInterval(this.bgmInterval);
-      // D major pentatonic: D4, E4, F#4, A4, B4, D5, E5, F#5, A5
-      const melody = [587.33, 659.25, 739.99, 880, 739.99, 659.25, 587.33, 440,
-                      587.33, 739.99, 880, 987.77, 1174.66, 987.77, 880, 739.99];
-      const bass = [146.83, 146.83, 164.81, 164.81, 185.00, 185.00, 220.00, 146.83];
+      // Upbeat City-Pop / Athletic Synth progression
+      const melody = [587.33, 739.99, 880, 987.77, 1174.66, 987.77, 880, 739.99,
+                      659.25, 783.99, 987.77, 1174.66, 1318.51, 1174.66, 987.77, 880];
+      const bass = [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 146.83];
       this.bgmInterval = setInterval(() => {
         if (!this.ctx || !STATE.musicEnabled || STATE.screen === 'PAUSED') return;
         const now = this.ctx.currentTime;
         const mFreq = melody[this.step % melody.length];
         const bFreq = bass[Math.floor(this.step / 2) % bass.length];
 
-        // Koto-like plucked synth
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(mFreq, now);
-        gain.gain.setValueAtTime(0.045, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
         osc.connect(gain); gain.connect(this.ctx.destination);
-        osc.start(now); osc.stop(now + 0.34);
+        osc.start(now); osc.stop(now + 0.27);
 
-        // Warm bass pulse every 2 steps
         if (this.step % 2 === 0) {
           const bOsc = this.ctx.createOscillator();
           const bGain = this.ctx.createGain();
           bOsc.type = 'sine';
           bOsc.frequency.setValueAtTime(bFreq, now);
-          bGain.gain.setValueAtTime(0.055, now);
-          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          bGain.gain.setValueAtTime(0.05, now);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
           bOsc.connect(bGain); bGain.connect(this.ctx.destination);
-          bOsc.start(now); bOsc.stop(now + 0.58);
+          bOsc.start(now); bOsc.stop(now + 0.48);
         }
         this.step++;
-      }, 240);
+      }, 210);
     },
     playSFX(type) {
       if (!this.ctx || !STATE.sfxEnabled) return;
@@ -575,85 +592,80 @@
 
         if (type === 'jump') {
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(320, now);
-          osc.frequency.exponentialRampToValueAtTime(640, now + 0.12);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-          osc.start(now); osc.stop(now + 0.15);
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.13);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now); osc.stop(now + 0.16);
         } else if (type === 'doubleJump') {
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(1040, now + 0.14);
-          gain.gain.setValueAtTime(0.15, now);
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+          gain.gain.setValueAtTime(0.16, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           osc.start(now); osc.stop(now + 0.17);
         } else if (type === 'dash') {
           osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(600, now);
-          osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.18);
           gain.gain.setValueAtTime(0.12, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
           osc.start(now); osc.stop(now + 0.2);
         } else if (type === 'bounce') {
+          // Juicy BOING!
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.exponentialRampToValueAtTime(980, now + 0.22);
-          gain.gain.setValueAtTime(0.2, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.start(now); osc.stop(now + 0.26);
-        } else if (type === 'glass') {
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(1400, now);
-          osc.frequency.exponentialRampToValueAtTime(320, now + 0.15);
-          gain.gain.setValueAtTime(0.1, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          osc.start(now); osc.stop(now + 0.17);
-        } else if (type === 'hit') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(180, now);
-          osc.frequency.exponentialRampToValueAtTime(55, now + 0.2);
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(1050, now + 0.26);
           gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (type === 'coin') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1046.5, now);
+          osc.frequency.setValueAtTime(1318.5, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.start(now); osc.stop(now + 0.23);
+          osc.start(now); osc.stop(now + 0.24);
         } else if (type === 'checkpoint') {
-          // Sakura Bell Chime
-          [880, 1174.66, 1318.51].forEach((f, idx) => {
+          [880, 1174.66, 1479.98].forEach((f, idx) => {
             const o = this.ctx.createOscillator();
             const g = this.ctx.createGain();
             o.type = 'sine';
             o.frequency.setValueAtTime(f, now + idx * 0.08);
-            g.gain.setValueAtTime(0.14, now + idx * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.55);
+            g.gain.setValueAtTime(0.15, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.5);
             o.connect(g); g.connect(this.ctx.destination);
-            o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.58);
+            o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.55);
           });
         } else if (type === 'victory') {
-          [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, idx) => {
+          [587.33, 739.99, 880, 1174.66, 1479.98, 1760].forEach((f, idx) => {
             const o = this.ctx.createOscillator();
             const g = this.ctx.createGain();
             o.type = 'triangle';
-            o.frequency.setValueAtTime(f, now + idx * 0.11);
-            g.gain.setValueAtTime(0.18, now + idx * 0.11);
-            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.9);
+            o.frequency.setValueAtTime(f, now + idx * 0.1);
+            g.gain.setValueAtTime(0.18, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.9);
             o.connect(g); g.connect(this.ctx.destination);
-            o.start(now + idx * 0.11); o.stop(now + idx * 0.11 + 0.92);
+            o.start(now + idx * 0.1); o.stop(now + idx * 0.1 + 0.92);
           });
         }
       } catch (e) {}
     }
   };
 
-  // ==================== 4. THREE.JS SCENE & RENDERER ====================
+  // ==================== 4. THREE.JS SCENE & WORLD OBJECTS ====================
   let scene, renderer, camP1, camP2, sharedCam;
   let sakuraParticles, skytrainGroup, cloudsGroup;
-  let platforms = [];      // All collidable platforms (static, moving, vanishing, bounce, rotating)
-  let sweepers = [];       // Spinning knockback hazards
-  let windZones = [];      // Wind gust push zones
-  let wallKickWalls = [];  // Vertical wall-kick surfaces
-  let checkpoints = [];    // Zone checkpoints
-  let npcs = [];           // 45+ animated NPCs
-  let fireworks = [];      // Summit victory fireworks
-  let players = [];        // [Player1, Player2]
+  let nextCpPillar; // Bright Emerald/Cyan vertical light pillar on P1's next checkpoint
+  let platforms = [];
+  let sweepers = [];
+  let checkpoints = [];
+  let coins = [];
+  let guideArrows = [];
+  let burstParticles = [];
+  let npcs = [];
+  let players = [];
+  let goalPos = new THREE.Vector3(0, 138, 108);
   let clock = new THREE.Clock();
   let worldTime = 0;
 
@@ -668,7 +680,7 @@
     { left: 0, right: 0, cross: false, circle: false, options: false }
   ];
 
-  // ==================== 5. BUILD BRIGHT OPEN-WORLD NEO-SAKURA CITY ====================
+  // ==================== 5. INITIALIZE THREE.JS & BRIGHT NEO-SAKURA WORLD ====================
   function initThree() {
     const canvas = document.getElementById('game-canvas');
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -677,28 +689,27 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
 
     scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0xdbeafe, 0.0018);
+    scene.fog = new THREE.FogExp2(0xdbeafe, 0.0016);
 
-    // Cameras
     camP1 = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.2, 1200);
     camP2 = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.2, 1200);
     sharedCam = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.2, 1200);
 
-    // Bright Golden Sunlight + Sky Hemisphere Light
-    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0xffd1dc, 0.95);
+    // Bright Golden-Hour Sunlit Lighting
+    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0xffd1dc, 1.0);
     scene.add(hemiLight);
 
     const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
-    sunLight.position.set(120, 260, 110);
+    sunLight.position.set(110, 240, 100);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 10;
-    sunLight.shadow.camera.far = 700;
-    const d = 160;
+    sunLight.shadow.camera.far = 600;
+    const d = 150;
     sunLight.shadow.camera.left = -d;
     sunLight.shadow.camera.right = d;
     sunLight.shadow.camera.top = d;
@@ -708,242 +719,109 @@
     buildSkyDome();
     buildSakuraPetals();
     buildOpenWorldCity();
+    buildFunAthleticCourse();
     buildNPCs();
-    buildAthleticCourse();
+
+    // Bright Emerald/Cyan Light Pillar for Next Checkpoint
+    const pillarGeo = new THREE.CylinderGeometry(1.1, 2.2, 220, 14, 1, true);
+    const pillarMat = new THREE.MeshBasicMaterial({
+      color: 0x34d399, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false
+    });
+    nextCpPillar = new THREE.Mesh(pillarGeo, pillarMat);
+    scene.add(nextCpPillar);
 
     window.addEventListener('resize', onResize);
   }
 
   function buildSkyDome() {
-    // Vibrant bright blue-and-peach sky gradient dome
     const skyGeo = new THREE.SphereGeometry(900, 32, 20);
     const pos = skyGeo.attributes.position;
     const colors = [];
-    const topCol = new THREE.Color(0x2563eb);    // Bright azure zenith
-    const midCol = new THREE.Color(0x7dd3fc);    // Crisp sky blue
-    const horCol = new THREE.Color(0xffd6e0);    // Warm sakura-peach horizon
-
+    const topCol = new THREE.Color(0x2563eb);
+    const midCol = new THREE.Color(0x7dd3fc);
+    const horCol = new THREE.Color(0xffd6e0);
     for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i);
-      const t = Math.max(0, Math.min(1, (y + 100) / 800));
+      const t = Math.max(0, Math.min(1, (pos.getY(i) + 100) / 800));
       const c = new THREE.Color();
       if (t < 0.35) c.lerpColors(horCol, midCol, t / 0.35);
       else c.lerpColors(midCol, topCol, (t - 0.35) / 0.65);
       colors.push(c.r, c.g, c.b);
     }
     skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    const skyMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false });
-    scene.add(new THREE.Mesh(skyGeo, skyMat));
+    scene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false })));
 
-    // Glowing Sun Disc
-    const sunMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(28, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0xfffbeb, fog: false })
-    );
-    sunMesh.position.set(280, 420, 260);
+    const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(26, 16, 16), new THREE.MeshBasicMaterial({ color: 0xfffbeb, fog: false }));
+    sunMesh.position.set(260, 380, 240);
     scene.add(sunMesh);
 
-    // Drifting Stylized Clouds
     cloudsGroup = new THREE.Group();
     const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.88 });
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 24; i++) {
       const cg = new THREE.Group();
-      const puffs = 3 + Math.floor(Math.random() * 3);
-      for (let p = 0; p < puffs; p++) {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(6 + Math.random() * 8, 8, 8), cloudMat);
-        m.position.set((p - 1.5) * 7, Math.random() * 3, (Math.random() - 0.5) * 6);
+      for (let p = 0; p < 4; p++) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(6 + Math.random() * 7, 8, 8), cloudMat);
+        m.position.set((p - 1.5) * 7, Math.random() * 2.5, (Math.random() - 0.5) * 5);
         m.scale.set(1.4, 0.65, 1.0);
         cg.add(m);
       }
-      cg.position.set((Math.random() - 0.5) * 650, 120 + Math.random() * 220, (Math.random() - 0.5) * 650);
+      cg.position.set((Math.random() - 0.5) * 580, 100 + Math.random() * 140, (Math.random() - 0.5) * 580);
       cloudsGroup.add(cg);
     }
     scene.add(cloudsGroup);
   }
 
   function buildSakuraPetals() {
-    // 1,600 continuously drifting cherry blossom petals
-    const count = 1600;
+    const count = 1500;
     const geo = new THREE.BufferGeometry();
     const positions = new Float32Array(count * 3);
     const speeds = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 260;
-      positions[i * 3 + 1] = Math.random() * 380;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 260;
-      speeds[i] = 0.5 + Math.random() * 1.2;
+      positions[i * 3] = (Math.random() - 0.5) * 280;
+      positions[i * 3 + 1] = Math.random() * 220;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 280;
+      speeds[i] = 0.5 + Math.random() * 1.1;
     }
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.userData = { speeds };
-    const mat = new THREE.PointsMaterial({
-      color: 0xffb7c5,
-      size: 1.15,
-      transparent: true,
-      opacity: 0.9
-    });
-    sakuraParticles = new THREE.Points(geo, mat);
+    sakuraParticles = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffb7c5, size: 1.15, transparent: true, opacity: 0.9 }));
     scene.add(sakuraParticles);
   }
 
-  function createBannerTexture(text, bgHex, fgHex) {
+  function createSpriteBanner(text, bgHex, borderHex, textHex, w = 14, h = 3.2) {
     const c = document.createElement('canvas');
-    c.width = 512; c.height = 128;
+    c.width = 768; c.height = 176;
     const ctx = c.getContext('2d');
     ctx.fillStyle = bgHex;
-    ctx.fillRect(0, 0, 512, 128);
-    ctx.strokeStyle = fgHex;
-    ctx.lineWidth = 8;
-    ctx.strokeRect(6, 6, 500, 116);
-    ctx.fillStyle = fgHex;
-    ctx.font = '900 58px Outfit, sans-serif';
+    ctx.beginPath();
+    ctx.roundRect(12, 12, 744, 152, 28);
+    ctx.fill();
+    ctx.strokeStyle = borderHex;
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    ctx.fillStyle = textHex;
+    ctx.font = '900 54px Outfit, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, 256, 66);
+    ctx.fillText(text, 384, 90);
     const tex = new THREE.CanvasTexture(c);
-    return tex;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+    sp.scale.set(w, h, 1);
+    return sp;
   }
 
-  function buildOpenWorldCity() {
-    // Main Grand Hanami Plaza Ground (0m)
-    addPlatform({ x: 0, y: -1, z: 0, w: 180, h: 2, d: 180, color: 0xf8fafc, type: 'static', isGround: true });
-
-    // Reflecting Blue Canals
-    const canalMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 120, transparent: true, opacity: 0.85 });
-    const canal1 = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 160), canalMat);
-    canal1.position.set(-42, 0.05, 0);
-    scene.add(canal1);
-    const canal2 = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 160), canalMat);
-    canal2.position.set(42, 0.05, 0);
-    scene.add(canal2);
-
-    // Arched Vermilion Bridges over Canals
-    [-42, 42].forEach(cx => {
-      [-28, 28].forEach(cz => {
-        addPlatform({ x: cx, y: 1.1, z: cz, w: 20, h: 0.8, d: 8, color: 0xdc2626, type: 'static' });
-      });
-    });
-
-    // Colossal Glowing Sacred Sakura Tree at Plaza Center (0, 0, -18)
-    const trunkMat = new THREE.MeshLambertMaterial({ color: 0x5c3a21 });
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.8, 18, 10), trunkMat);
-    trunk.position.set(0, 9, -18);
-    trunk.castShadow = true;
-    scene.add(trunk);
-
-    const blossomMat = new THREE.MeshLambertMaterial({ color: 0xffb7c5, emissive: 0xff5e8e, emissiveIntensity: 0.22 });
-    const crownOffsets = [[0,20,-18,11], [-7,17,-14,7], [7,18,-21,7.5], [0,24,-18,8], [-5,21,-23,6.5], [6,16,-13,6.5]];
-    crownOffsets.forEach(([x,y,z,r]) => {
-      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), blossomMat);
-      m.position.set(x, y, z);
-      scene.add(m);
-    });
-
-    // Grand Start Archway Torii Gate at (0, 0, 12)
-    buildToriiGate(0, 0, 12, 1.5, 0);
-    // Banner above Start Archway
-    const startBanner = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 3.5),
-      new THREE.MeshBasicMaterial({ map: createBannerTexture('HANAMI WORLD • START', '#0f172a', '#ffb7c5'), side: THREE.DoubleSide })
-    );
-    startBanner.position.set(0, 13.5, 12);
-    scene.add(startBanner);
-
-    // Decorative Plaza Torii Gates & Stone Lanterns
-    buildToriiGate(-22, 0, 0, 1.0, Math.PI / 2);
-    buildToriiGate(22, 0, 0, 1.0, Math.PI / 2);
-    const lanternMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
-    const glowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-    for (let i = -3; i <= 3; i++) {
-      if (i === 0) continue;
-      [[-12, i * 14], [12, i * 14]].forEach(([lx, lz]) => {
-        const post = new THREE.Mesh(new THREE.BoxGeometry(0.8, 3.2, 0.8), lanternMat);
-        post.position.set(lx, 1.6, lz);
-        scene.add(post);
-        const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.0, 1.1), glowMat);
-        lamp.position.set(lx, 3.5, lz);
-        scene.add(lamp);
-      });
-    }
-
-    // Sunlit Modern White-and-Glass Skyscrapers around the Open City
-    const bldgConfigs = [
-      [-72, -65, 24, 95, 24, 0xf8fafc, 'NEO SAKURA'],
-      [72, -65, 26, 110, 24, 0xe0f2fe, 'ONE!!'],
-      [-78, 0, 22, 75, 28, 0xf1f5f9, 'HANAMI'],
-      [78, 0, 22, 85, 28, 0xf8fafc, 'SKYLINE'],
-      [-70, 68, 26, 105, 24, 0xe0f2fe, 'TOKYO 2099'],
-      [70, 68, 26, 120, 24, 0xf8fafc, 'IMPOSSIBLE'],
-      [0, -82, 34, 135, 22, 0xf1f5f9, 'HANAMI WORLD'],
-      [-32, -80, 20, 65, 20, 0xfef2f2, null],
-      [32, -80, 20, 72, 20, 0xfef2f2, null]
-    ];
-
-    bldgConfigs.forEach(([x, z, w, h, d, col, label]) => {
-      const bMat = new THREE.MeshLambertMaterial({ color: col });
-      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bMat);
-      b.position.set(x, h / 2, z);
-      b.castShadow = true; b.receiveShadow = true;
-      scene.add(b);
-
-      // Glowing Glass Window Strips
-      const winMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
-      const win = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, h * 0.82, d + 0.3), winMat);
-      win.position.set(x, h / 2, z);
-      scene.add(win);
-
-      // Rooftop Sakura Garden Trees
-      const rt = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5, 0), blossomMat);
-      rt.position.set(x, h + 3.5, z);
-      scene.add(rt);
-
-      if (label) {
-        const sign = new THREE.Mesh(
-          new THREE.PlaneGeometry(18, 4.5),
-          new THREE.MeshBasicMaterial({ map: createBannerTexture(label, '#1e1b4b', '#fde047'), side: THREE.DoubleSide })
-        );
-        sign.position.set(x, h * 0.65, z + (z < 0 ? d / 2 + 0.6 : -d / 2 - 0.6));
-        if (z > 0) sign.rotation.y = Math.PI;
-        scene.add(sign);
-      }
-    });
-
-    // Animated Elevated Skytrain circling the city at y = 26
-    const railRing = new THREE.Mesh(
-      new THREE.TorusGeometry(62, 0.8, 8, 64),
-      new THREE.MeshLambertMaterial({ color: 0x94a3b8 })
-    );
-    railRing.rotation.x = Math.PI / 2;
-    railRing.position.y = 26;
-    scene.add(railRing);
-
-    skytrainGroup = new THREE.Group();
-    const trainMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
-    const stripeMat = new THREE.MeshBasicMaterial({ color: 0xff5e8e });
-    for (let c = 0; c < 4; c++) {
-      const car = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 9), trainMat);
-      const angle = c * 0.17;
-      car.position.set(Math.cos(angle) * 62, 27.8, Math.sin(angle) * 62);
-      car.rotation.y = -angle;
-      const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.5, 9.1), stripeMat);
-      car.add(stripe);
-      skytrainGroup.add(car);
-    }
-    scene.add(skytrainGroup);
-  }
-
-  function buildToriiGate(x, y, z, scale = 1, rotY = 0) {
+  function buildToriiGate(x, y, z, scale = 1, rotY = 0, colorHex = 0xdc2626) {
     const g = new THREE.Group();
-    const redMat = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
-    const blackMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+    const mainMat = new THREE.MeshLambertMaterial({ color: colorHex });
+    const capMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
 
-    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 8, 8), redMat);
-    p1.position.set(-3.5, 4, 0);
-    const p2 = p1.clone(); p2.position.set(3.5, 4, 0);
-    const top1 = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.85, 1.1), redMat);
+    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 8, 8), mainMat);
+    p1.position.set(-3.8, 4, 0);
+    const p2 = p1.clone(); p2.position.set(3.8, 4, 0);
+    const top1 = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.9, 1.1), mainMat);
     top1.position.set(0, 8.1, 0);
-    const topCap = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.45, 1.25), blackMat);
-    topCap.position.set(0, 8.65, 0);
-    const subBar = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.55, 0.7), redMat);
+    const topCap = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.48, 1.3), capMat);
+    topCap.position.set(0, 8.7, 0);
+    const subBar = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.55, 0.75), mainMat);
     subBar.position.set(0, 6.4, 0);
 
     g.add(p1, p2, top1, topCap, subBar);
@@ -951,99 +829,107 @@
     g.scale.setScalar(scale);
     g.rotation.y = rotY;
     scene.add(g);
+    return g;
   }
 
-  // ==================== 6. DRAMATIC NPC CROWD (45+ ANIMATED NPCs) ====================
-  function createCalloutSprite(text) {
-    const c = document.createElement('canvas');
-    c.width = 256; c.height = 64;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.beginPath();
-    ctx.roundRect(8, 8, 240, 48, 20);
-    ctx.fill();
-    ctx.strokeStyle = '#ff5e8e';
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '900 28px Outfit, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(text, 128, 33);
-    const tex = new THREE.CanvasTexture(c);
-    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-    const sp = new THREE.Sprite(mat);
-    sp.scale.set(4.2, 1.1, 1);
-    return sp;
-  }
+  function buildOpenWorldCity() {
+    // Grand Hanami Plaza Ground (0m)
+    addPlatform({ x: 0, y: -1, z: 20, w: 220, h: 2, d: 240, color: 0xf8fafc, type: 'static', isGround: true });
 
-  function buildNPCs() {
-    const colors = [0xff8fab, 0x38bdf8, 0xfbbf24, 0x34d399, 0xa855f7, 0xf87171, 0xffffff];
-    const callouts = ['GO!!', 'IMPOSSIBLE!!', 'HANAMI!!', 'SO HIGH!!', "DON'T FALL!!", 'ONE!!', 'LEGEND!!'];
+    // Sparkling Blue Canals
+    const canalMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 120, transparent: true, opacity: 0.85 });
+    [-46, 46].forEach(cx => {
+      const canal = new THREE.Mesh(new THREE.BoxGeometry(16, 0.25, 200), canalMat);
+      canal.position.set(cx, 0.05, 20);
+      scene.add(canal);
+      // Arched Red Bridges
+      [-20, 20, 60].forEach(cz => {
+        addPlatform({ x: cx, y: 1.0, z: cz, w: 20, h: 0.8, d: 8, color: 0xdc2626, type: 'static' });
+      });
+    });
 
-    for (let i = 0; i < 46; i++) {
-      const g = new THREE.Group();
-      const col = colors[i % colors.length];
-      const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.45), new THREE.MeshLambertMaterial({ color: col }));
-      body.position.y = 1.15;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshLambertMaterial({ color: 0xffe0c8 }));
-      head.position.y = 2.0;
-      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.7, 0.2), new THREE.MeshLambertMaterial({ color: col }));
-      armL.position.set(-0.5, 1.25, 0);
-      const armR = armL.clone(); armR.position.set(0.5, 1.25, 0);
+    // Colossal Glowing Sacred Sakura Tree behind spawn (0, 0, -28)
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 4.0, 18, 10), new THREE.MeshLambertMaterial({ color: 0x5c3a21 }));
+    trunk.position.set(0, 9, -28);
+    trunk.castShadow = true;
+    scene.add(trunk);
 
-      g.add(body, head, armL, armR);
+    const blossomMat = new THREE.MeshLambertMaterial({ color: 0xffb7c5, emissive: 0xff5e8e, emissiveIntensity: 0.22 });
+    [[0,20,-28,11], [-7,17,-24,7], [7,18,-31,7.5], [0,24,-28,8]].forEach(([x,y,z,r]) => {
+      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), blossomMat);
+      m.position.set(x, y, z);
+      scene.add(m);
+    });
 
-      const isCheerer = i < 20;
-      let startX, startZ;
-      if (isCheerer) {
-        // Cheering crowd near Grand Start Gate
-        const side = i % 2 === 0 ? -1 : 1;
-        startX = side * (6 + Math.random() * 10);
-        startZ = 6 + Math.random() * 14;
-        g.rotation.y = side * -Math.PI / 2;
-      } else {
-        // Strolling citizens around Plaza
-        const angle = Math.random() * Math.PI * 2;
-        const rad = 14 + Math.random() * 24;
-        startX = Math.cos(angle) * rad;
-        startZ = Math.sin(angle) * rad;
-      }
-      g.position.set(startX, 0, startZ);
-
-      let bubble = null;
-      if (i % 5 === 0) {
-        bubble = createCalloutSprite(callouts[i % callouts.length]);
-        bubble.position.set(0, 3.1, 0);
-        g.add(bubble);
-      }
-
-      scene.add(g);
-      npcs.push({
-        group: g, armL, armR, bubble,
-        isCheerer,
-        phase: Math.random() * Math.PI * 2,
-        walkAngle: Math.random() * Math.PI * 2,
-        walkSpeed: 1.5 + Math.random() * 1.5,
-        originX: startX, originZ: startZ
+    // Floating Lantern Avenues
+    const postMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+    const lampMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+    for (let z = -10; z <= 35; z += 11) {
+      [-11, 11].forEach(lx => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.7, 3.2, 0.7), postMat);
+        post.position.set(lx, 1.6, z);
+        scene.add(post);
+        const lamp = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.0, 1.1), lampMat);
+        lamp.position.set(lx, 3.5, z);
+        scene.add(lamp);
       });
     }
+
+    // Colorful Stylized Neo-Sakura Skyscrapers around perimeter
+    const bldgs = [
+      [-80, -55, 24, 90, 24, 0xf8fafc], [80, -55, 26, 105, 24, 0xe0f2fe],
+      [-84, 15, 22, 72, 28, 0xfef2f2],  [84, 15, 22, 82, 28, 0xf8fafc],
+      [-80, 85, 26, 98, 24, 0xe0f2fe],  [80, 85, 26, 112, 24, 0xf8fafc],
+      [0, -78, 36, 120, 22, 0xf1f5f9]
+    ];
+    bldgs.forEach(([x, z, w, h, d, col]) => {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: col }));
+      b.position.set(x, h / 2, z);
+      b.castShadow = true; b.receiveShadow = true;
+      scene.add(b);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, h * 0.8, d + 0.3), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 }));
+      win.position.set(x, h / 2, z);
+      scene.add(win);
+      const rt = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5, 0), blossomMat);
+      rt.position.set(x, h + 3.5, z);
+      scene.add(rt);
+    });
+
+    // Circling Elevated Skytrain
+    const rail = new THREE.Mesh(new THREE.TorusGeometry(68, 0.8, 8, 64), new THREE.MeshLambertMaterial({ color: 0x94a3b8 }));
+    rail.rotation.x = Math.PI / 2;
+    rail.position.set(0, 24, 20);
+    scene.add(rail);
+
+    skytrainGroup = new THREE.Group();
+    skytrainGroup.position.set(0, 0, 20);
+    const trainMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+    const stripeMat = new THREE.MeshBasicMaterial({ color: 0xff5e8e });
+    for (let c = 0; c < 4; c++) {
+      const car = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 9), trainMat);
+      const ang = c * 0.16;
+      car.position.set(Math.cos(ang) * 68, 25.8, Math.sin(ang) * 68);
+      car.rotation.y = -ang;
+      car.add(new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.5, 9.1), stripeMat));
+      skytrainGroup.add(car);
+    }
+    scene.add(skytrainGroup);
   }
 
-  // ==================== 7. SUPER HARD 360M VERTICAL SKY-ATHLETIC GAUNTLET ====================
+  // ==================== 6. FUN, CLEARABLE 6-STAGE COURSE WITH CRYSTAL-CLEAR MARKERS ====================
   function addPlatform(cfg) {
     const {
-      x, y, z, w, h = 1, d, color = 0xffffff,
+      x, y, z, w, h = 1.2, d, color = 0xffffff,
       type = 'static', // 'static' | 'moving' | 'vanishing' | 'bounce' | 'rotating'
-      moveAxis = 'x', moveAmp = 6, moveSpeed = 1.5, movePhase = 0,
-      rotSpeed = 1.0, bouncePower = 26, isGround = false
+      moveAxis = 'x', moveAmp = 5, moveSpeed = 1.2, movePhase = 0,
+      rotSpeed = 0.7, bouncePower = 30, isGround = false
     } = cfg;
 
     let mat;
     if (type === 'vanishing') {
-      mat = new THREE.MeshPhongMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.72, shininess: 140 });
+      mat = new THREE.MeshPhongMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.78, shininess: 140 });
     } else if (type === 'bounce') {
-      mat = new THREE.MeshLambertMaterial({ color: 0xf43f5e, emissive: 0xff5e8e, emissiveIntensity: 0.45 });
+      mat = new THREE.MeshLambertMaterial({ color: 0xff4d8d, emissive: 0xff8fab, emissiveIntensity: 0.55 });
     } else if (type === 'moving') {
       mat = new THREE.MeshLambertMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25 });
     } else if (type === 'rotating') {
@@ -1058,6 +944,17 @@
     if (!isGround) mesh.castShadow = true;
     scene.add(mesh);
 
+    // Add glowing gold rim to Bounce Pads so they are unmistakable!
+    if (type === 'bounce') {
+      const rim = new THREE.Mesh(
+        new THREE.TorusGeometry(Math.min(w, d) * 0.45, 0.22, 8, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfde047 })
+      );
+      rim.rotation.x = Math.PI / 2;
+      rim.position.y = h / 2 + 0.1;
+      mesh.add(rim);
+    }
+
     const p = {
       mesh, type, w, h, d,
       baseX: x, baseY: y, baseZ: z,
@@ -1065,175 +962,263 @@
       vx: 0, vy: 0, vz: 0,
       moveAxis, moveAmp, moveSpeed, movePhase,
       rotSpeed, bouncePower,
-      vanishTimer: -1, // >0 counting down to disappear, -2 = disappeared
-      respawnTimer: 0,
-      active: true
+      vanishTimer: -1, respawnTimer: 0, active: true
     };
     platforms.push(p);
     return p;
   }
 
+  function addGuideArrow(x, y, z, dirX, dirZ) {
+    // Glowing animated 3D chevron arrow floating above path
+    const arrow = new THREE.Mesh(
+      new THREE.ConeGeometry(0.9, 2.2, 4),
+      new THREE.MeshBasicMaterial({ color: 0x34d399 })
+    );
+    arrow.position.set(x, y, z);
+    const angle = Math.atan2(dirX, dirZ);
+    arrow.rotation.x = Math.PI / 2;
+    arrow.rotation.z = -angle;
+    scene.add(arrow);
+    guideArrows.push({ mesh: arrow, baseY: y, phase: Math.random() * Math.PI * 2 });
+  }
+
+  function addSakuraCoin(x, y, z) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85, 0.2, 8, 18),
+      new THREE.MeshBasicMaterial({ color: 0xff8fab })
+    );
+    ring.position.set(x, y, z);
+    scene.add(ring);
+    coins.push({ mesh: ring, x, y, z, collected: false });
+  }
+
   function addSweeper(x, y, z, length, speed) {
     const g = new THREE.Group();
     g.position.set(x, y, z);
-    const bar = new THREE.Mesh(
-      new THREE.BoxGeometry(length, 0.7, 0.7),
-      new THREE.MeshBasicMaterial({ color: 0xff1e56 })
-    );
-    const hub = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.9, 0.9, 1.4, 12),
-      new THREE.MeshLambertMaterial({ color: 0x0f172a })
-    );
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(length, 0.65, 0.65), new THREE.MeshBasicMaterial({ color: 0xff2e63 }));
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 1.3, 12), new THREE.MeshLambertMaterial({ color: 0x0f172a }));
     g.add(bar, hub);
     scene.add(g);
     sweepers.push({ group: g, x, y, z, halfLen: length / 2, speed, angle: 0 });
   }
 
-  function addWindZone(x, y, z, w, h, d, fx, fz) {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.16, wireframe: true })
-    );
-    mesh.position.set(x, y, z);
-    scene.add(mesh);
-    windZones.push({ x, y, z, hw: w / 2, hh: h / 2, hd: d / 2, fx, fz });
+  function addCheckpoint(id, name, x, y, z, rotY = 0) {
+    buildToriiGate(x, y, z, 1.05, rotY, 0x10b981);
+    const banner = createSpriteBanner(`CHECKPOINT ${id} / 6`, 'rgba(6, 78, 59, 0.88)', '#34d399', '#ffffff', 9.5, 2.2);
+    banner.position.set(x, y + 10.5, z);
+    scene.add(banner);
+    checkpoints.push({ id, name, x, y: y + 1.5, z });
   }
 
-  function addWallKickWall(x, y, z, w, h, d) {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshLambertMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.3 })
-    );
-    mesh.position.set(x, y, z);
-    scene.add(mesh);
-    wallKickWalls.push({ x, y, z, hw: w / 2, hh: h / 2, hd: d / 2 });
-  }
+  function buildFunAthleticCourse() {
+    // ==================== HUGE START MARKER & RUNWAY ====================
+    // Spawn is at (0, 1.5, 0). Massive START Torii Archway directly ahead at z = 14!
+    buildToriiGate(0, 0, 14, 1.75, 0, 0xdc2626);
+    const startBanner = createSpriteBanner('START — COURSE ENTRANCE ▶', 'rgba(15, 23, 42, 0.92)', '#fbbf24', '#ffb7c5', 16, 3.6);
+    startBanner.position.set(0, 17.5, 14);
+    scene.add(startBanner);
 
-  function addCheckpoint(id, zoneIdx, name, x, y, z) {
-    // Glowing Sakura Checkpoint Ring
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(2.6, 0.2, 8, 24),
-      new THREE.MeshBasicMaterial({ color: 0xfde047 })
-    );
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(x, y + 0.65, z);
-    scene.add(ring);
-    checkpoints.push({ id, zoneIdx, name, x, y: y + 1.5, z, ring });
-  }
-
-  function buildAthleticCourse() {
-    // Checkpoint 0: Hub Start
-    addCheckpoint(0, 0, 'HUB', 0, 0, 18);
-
-    // Practice Bounce Pad in Hub
-    addPlatform({ x: 0, y: 0.5, z: 24, w: 5, h: 0.8, d: 5, type: 'bounce', bouncePower: 25 });
-
-    // ==================== ZONE 1: SAKURA ROOFTOP RUN (10m – 75m) ====================
-    addPlatform({ x: 0, y: 12, z: 32, w: 10, h: 1.2, d: 10, color: 0xffb7c5 });
-    addCheckpoint(1, 1, 'ZONE 1: ROOFTOPS', 0, 12.6, 32);
-
-    // Narrow rooftop balance beams & dash gaps
-    addPlatform({ x: 0, y: 16, z: 45, w: 2.4, h: 1, d: 12, color: 0xf8fafc });
-    addPlatform({ x: 8, y: 21, z: 54, w: 5, h: 1, d: 5, type: 'moving', moveAxis: 'x', moveAmp: 6, moveSpeed: 1.6 });
-    addPlatform({ x: 18, y: 26, z: 54, w: 4.5, h: 1, d: 4.5, type: 'bounce', bouncePower: 28 });
-    addPlatform({ x: 26, y: 40, z: 48, w: 7, h: 1.2, d: 7, color: 0xff8fab });
-    addPlatform({ x: 26, y: 45, z: 36, w: 1.8, h: 1, d: 13, color: 0xfde047 }); // Razor balance beam
-    addPlatform({ x: 26, y: 51, z: 22, w: 5, h: 1, d: 5, type: 'moving', moveAxis: 'z', moveAmp: 6, moveSpeed: 1.8 });
-    addPlatform({ x: 16, y: 58, z: 16, w: 4, h: 1, d: 4, type: 'bounce', bouncePower: 29 });
-    addPlatform({ x: 8, y: 72, z: 8, w: 9, h: 1.2, d: 9, color: 0xffb7c5 });
-
-    // ==================== ZONE 2: SKY-CRANE & GLASS ABYSS (75m – 155m) ====================
-    addCheckpoint(2, 2, 'ZONE 2: GLASS ABYSS', 8, 72.6, 8);
-
-    // Vanishing glass stepping chain (0.55s crack!)
-    for (let i = 0; i < 6; i++) {
-      addPlatform({
-        x: 8 - i * 6.5, y: 77 + i * 3.8, z: 8 - (i % 2) * 4,
-        w: 3.4, h: 0.7, d: 3.4, type: 'vanishing'
-      });
-    }
-    // Rotating steel crane beam
-    addPlatform({ x: -32, y: 102, z: 4, w: 22, h: 1, d: 2.2, type: 'rotating', rotSpeed: 0.9 });
-    addPlatform({ x: -32, y: 108, z: -12, w: 6, h: 1.2, d: 6, color: 0xe0f2fe });
-
-    // Fast horizontal shuttles + vanishing jump
-    addPlatform({ x: -20, y: 115, z: -18, w: 4.2, h: 1, d: 4.2, type: 'moving', moveAxis: 'x', moveAmp: 9, moveSpeed: 2.2 });
-    addPlatform({ x: -6, y: 122, z: -24, w: 3.2, h: 0.7, d: 3.2, type: 'vanishing' });
-    addPlatform({ x: 6, y: 129, z: -24, w: 4.2, h: 1, d: 4.2, type: 'moving', moveAxis: 'z', moveAmp: 7, moveSpeed: 2.1, movePhase: 1.5 });
-    addPlatform({ x: 18, y: 136, z: -24, w: 4.5, h: 1, d: 4.5, type: 'bounce', bouncePower: 31 });
-    addPlatform({ x: 24, y: 154, z: -14, w: 9, h: 1.2, d: 9, color: 0xfbbf24 });
-
-    // ==================== ZONE 3: FLOATING TORII & SWEEPER SPIRE (155m – 245m) ====================
-    addCheckpoint(3, 3, 'ZONE 3: TORII SPIRE', 24, 154.6, -14);
-
-    // Sweeper Arena Platform 1
-    addPlatform({ x: 24, y: 160, z: 2, w: 9, h: 1, d: 9, color: 0xdc2626 });
-    addSweeper(24, 161.3, 2, 11, 2.2);
-
-    // Floating Torii Narrow Ledges + Wind Gust Push!
-    addPlatform({ x: 14, y: 168, z: 10, w: 2.2, h: 1, d: 9, color: 0xdc2626 });
-    addWindZone(14, 173, 10, 12, 10, 12, -16, 0); // Pushes player sideways!
-    addPlatform({ x: 2, y: 176, z: 14, w: 2.2, h: 1, d: 9, color: 0xdc2626 });
-    addWindZone(2, 181, 14, 12, 10, 12, 16, 0);
-
-    // Vertical Wall-Kick Chimney!
-    addPlatform({ x: -10, y: 183, z: 14, w: 7, h: 1, d: 7, color: 0xf8fafc });
-    addWallKickWall(-15.5, 198, 14, 1.2, 30, 8);
-    addWallKickWall(-4.5, 198, 14, 1.2, 30, 8);
-    addPlatform({ x: -10, y: 213, z: 14, w: 7, h: 1.2, d: 7, color: 0xff8fab });
-
-    // Sweeper + Vanishing Bridge
-    addPlatform({ x: -10, y: 220, z: 0, w: 8, h: 1, d: 8, color: 0xdc2626 });
-    addSweeper(-10, 221.3, 0, 10.5, -2.7);
-    addPlatform({ x: -10, y: 228, z: -12, w: 3.0, h: 0.7, d: 3.0, type: 'vanishing' });
-    addPlatform({ x: -10, y: 234, z: -22, w: 4.5, h: 1, d: 4.5, type: 'bounce', bouncePower: 28 });
-    addPlatform({ x: 0, y: 246, z: -26, w: 9, h: 1.2, d: 9, color: 0xa855f7 });
-
-    // ==================== ZONE 4: CELESTIAL SAKURA SUMMIT — "IMPOSSIBLE ONE!!" (245m – 360m) ====================
-    addCheckpoint(4, 4, 'ZONE 4: IMPOSSIBLE ONE!!', 0, 246.6, -26);
-
-    // Tiny moving stepping stones + synchronized rotating cross-blades
-    for (let i = 0; i < 5; i++) {
-      const ang = i * 0.85;
-      addPlatform({
-        x: Math.cos(ang) * 14, y: 254 + i * 7.5, z: -12 + Math.sin(ang) * 14,
-        w: 2.8, h: 0.9, d: 2.8,
-        type: i % 2 === 0 ? 'moving' : 'vanishing',
-        moveAxis: i % 2 === 0 ? 'x' : 'z',
-        moveAmp: 6.5, moveSpeed: 2.4 + i * 0.2, movePhase: i
-      });
+    // Glowing Runway Chevrons leading from Spawn (z=4) through START Gate (z=14) to Platform 1 (z=24)
+    for (let z = 4; z <= 20; z += 4) {
+      addGuideArrow(0, 0.8, z, 0, 1);
     }
 
-    // Rotating Cross-Blade Gauntlet
-    addPlatform({ x: 0, y: 294, z: 0, w: 18, h: 0.9, d: 1.8, type: 'rotating', rotSpeed: 1.35 });
-    addPlatform({ x: 0, y: 301, z: 0, w: 1.8, h: 0.9, d: 18, type: 'rotating', rotSpeed: -1.45 });
+    // Checkpoint 0 (Start)
+    checkpoints.push({ id: 0, name: 'START PLAZA', x: 0, y: 1.5, z: 2 });
 
-    // Final Precision Double-Jump + Air-Dash Chain to 360m!
-    addPlatform({ x: 10, y: 310, z: 0, w: 2.6, h: 0.7, d: 2.6, type: 'vanishing' });
-    addPlatform({ x: 10, y: 318, z: 10, w: 2.6, h: 0.7, d: 2.6, type: 'vanishing' });
-    addPlatform({ x: 0, y: 326, z: 14, w: 3.8, h: 1, d: 3.8, type: 'bounce', bouncePower: 31 });
-    addPlatform({ x: -8, y: 344, z: 8, w: 2.6, h: 0.7, d: 2.6, type: 'vanishing' });
-    addPlatform({ x: 0, y: 352, z: 0, w: 3.2, h: 1, d: 3.2, type: 'moving', moveAxis: 'x', moveAmp: 5, moveSpeed: 2.5 });
+    // ==================== STAGE 1: SAKURA STEPPING STONES (0m → 24m) ====================
+    addPlatform({ x: 0, y: 3.0, z: 26, w: 7, d: 7, color: 0xffb7c5 });
+    addSakuraCoin(0, 5.5, 26);
+    addGuideArrow(0, 5.2, 31, 0, 1);
 
-    // THE 360M GOLDEN SAKURA CROWN SHRINE SUMMIT!
-    addPlatform({ x: 0, y: 360, z: 0, w: 16, h: 1.6, d: 16, color: 0xfde047 });
-    buildToriiGate(0, 360.8, -5, 1.3, 0);
-    // Floating Golden Crown Gem
-    const crown = new THREE.Mesh(
-      new THREE.OctahedronGeometry(2.6, 0),
-      new THREE.MeshBasicMaterial({ color: 0xfef08a, wireframe: false })
+    addPlatform({ x: 0, y: 7.0, z: 36, w: 6.5, d: 6.5, color: 0xffffff });
+    addSakuraCoin(0, 9.5, 36);
+
+    addPlatform({ x: 0, y: 11.0, z: 46, w: 6.5, d: 6.5, color: 0xffb7c5 });
+    // Spring Bounce Pad to Stage 1 Checkpoint!
+    addPlatform({ x: 0, y: 12.2, z: 54, w: 6, d: 6, type: 'bounce', bouncePower: 29 });
+    addGuideArrow(0, 18, 59, 0, 1);
+
+    addPlatform({ x: 0, y: 24, z: 64, w: 12, d: 12, color: 0xf8fafc });
+    addCheckpoint(1, 'STAGE 1: SAKURA ROOFTOPS', 0, 24.6, 64, 0);
+
+    // ==================== STAGE 2: MOVING SKY SHUTTLES (24m → 48m) ====================
+    addGuideArrow(6, 27, 64, 1, 0);
+    addPlatform({ x: 13, y: 28, z: 64, w: 6.5, d: 6.5, type: 'moving', moveAxis: 'z', moveAmp: 5.5, moveSpeed: 1.15 });
+    addSakuraCoin(13, 30.5, 64);
+
+    addPlatform({ x: 24, y: 32, z: 64, w: 6.5, d: 6.5, color: 0xff8fab });
+    addPlatform({ x: 34, y: 36, z: 64, w: 6.5, d: 6.5, type: 'moving', moveAxis: 'x', moveAmp: 4.5, moveSpeed: 1.25 });
+    addSakuraCoin(34, 38.5, 64);
+
+    // Bounce Pad up to Stage 2 Checkpoint
+    addPlatform({ x: 44, y: 37, z: 64, w: 6, d: 6, type: 'bounce', bouncePower: 30 });
+    addGuideArrow(44, 43, 58, 0, -1);
+
+    addPlatform({ x: 44, y: 49, z: 52, w: 12, d: 12, color: 0xe0f2fe });
+    addCheckpoint(2, 'STAGE 2: SKY SHUTTLES', 44, 49.6, 52, Math.PI);
+
+    // ==================== STAGE 3: GLASS STEPPING STONES (49m → 72m) ====================
+    addGuideArrow(44, 52, 45, 0, -1);
+    for (let i = 0; i < 4; i++) {
+      addPlatform({
+        x: 44 - i * 3.5, y: 53 + i * 3.5, z: 40 - i * 9.5,
+        w: 5.5, d: 5.5, type: 'vanishing'
+      });
+      addSakuraCoin(44 - i * 3.5, 55.5 + i * 3.5, 40 - i * 9.5);
+    }
+    addPlatform({ x: 30, y: 69, z: 4, w: 12, d: 12, color: 0xffb7c5 });
+    addCheckpoint(3, 'STAGE 3: CRYSTAL GLASSWAY', 30, 69.6, 4, -Math.PI / 2);
+
+    // ==================== STAGE 4: SWEEPER ARENA & SPINNING BRIDGES (69m → 94m) ====================
+    addGuideArrow(23, 72, 4, -1, 0);
+    addPlatform({ x: 15, y: 73, z: 4, w: 10, d: 10, color: 0xfef2f2 });
+    addSweeper(15, 74.3, 4, 10.5, 1.45);
+    addSakuraCoin(15, 76.2, 4);
+
+    addPlatform({ x: 0, y: 77, z: 4, w: 14, d: 4.5, type: 'rotating', rotSpeed: 0.65 });
+    addPlatform({ x: -14, y: 81, z: 4, w: 6, d: 6, type: 'bounce', bouncePower: 30 });
+    addGuideArrow(-14, 87, 10, 0, 1);
+
+    addPlatform({ x: -14, y: 94, z: 16, w: 12, d: 12, color: 0xfde047 });
+    addCheckpoint(4, 'STAGE 4: SWEEPER SPIRE', -14, 94.6, 16, 0);
+
+    // ==================== STAGE 5: RAINBOW BOUNCE EXPRESS (94m → 118m) ====================
+    addGuideArrow(-14, 97, 23, 0, 1);
+    addPlatform({ x: -14, y: 96, z: 29, w: 6, d: 6, type: 'bounce', bouncePower: 28 });
+    addSakuraCoin(-14, 104, 34);
+    addPlatform({ x: -14, y: 106, z: 41, w: 7, d: 7, color: 0xff8fab });
+
+    addPlatform({ x: -14, y: 110, z: 52, w: 6.5, d: 6.5, type: 'moving', moveAxis: 'x', moveAmp: 6, moveSpeed: 1.3 });
+    addSakuraCoin(-14, 112.5, 52);
+
+    addPlatform({ x: -14, y: 114, z: 64, w: 6, d: 6, type: 'bounce', bouncePower: 27 });
+    addPlatform({ x: -14, y: 122, z: 76, w: 12, d: 12, color: 0xc084fc });
+    addCheckpoint(5, 'STAGE 5: CLOUD EXPRESS', -14, 122.6, 76, 0);
+
+    // ==================== STAGE 6: FINAL ASCENT TO GOLDEN SAKURA CROWN (122m → 138m) ====================
+    addGuideArrow(-8, 125, 82, 1, 1);
+    addPlatform({ x: -6, y: 126, z: 86, w: 6, d: 6, type: 'vanishing' });
+    addSakuraCoin(-6, 128.5, 86);
+    addPlatform({ x: 0, y: 130, z: 94, w: 6.5, d: 6.5, type: 'moving', moveAxis: 'x', moveAmp: 4.5, moveSpeed: 1.2 });
+    addSakuraCoin(0, 132.5, 94);
+
+    // Checkpoint 6 right before Goal Bridge
+    addPlatform({ x: 0, y: 134, z: 102, w: 8, d: 6, color: 0xffb7c5 });
+    addCheckpoint(6, 'STAGE 6: SUMMIT GATE', 0, 134.6, 102, 0);
+
+    // ==================== EPIC FINAL GOAL: GOLDEN SAKURA CROWN SHRINE (138m) ====================
+    goalPos.set(0, 138, 116);
+    addPlatform({ x: 0, y: 137.2, z: 116, w: 18, h: 1.6, d: 18, color: 0xfde047 });
+    buildToriiGate(0, 138, 112, 1.5, 0, 0xf59e0b);
+
+    // Giant Glowing Floating GOAL Banner
+    const goalBanner = createSpriteBanner('★ GOAL! FINISH ★', 'rgba(120, 53, 15, 0.92)', '#fde047', '#ffffff', 16, 3.8);
+    goalBanner.position.set(0, 153, 116);
+    scene.add(goalBanner);
+
+    // Sky-High Golden Light Beam visible from everywhere in the open world!
+    const goalBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2, 4.5, 380, 16, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false })
     );
-    crown.position.set(0, 366, 0);
-    crown.name = 'summitCrown';
-    scene.add(crown);
+    goalBeam.position.set(0, 220, 116);
+    scene.add(goalBeam);
+
+    // Spinning Golden Sakura Trophy at Goal Center
+    const trophy = new THREE.Mesh(
+      new THREE.OctahedronGeometry(2.8, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a })
+    );
+    trophy.position.set(0, 143, 116);
+    trophy.name = 'goalTrophy';
+    scene.add(trophy);
   }
 
-  // ==================== 8. STYLIZED ARTICULATED CHARACTER BUILDER ====================
+  // ==================== 7. 45+ ANIMATED NPCS ====================
+  function createCalloutSprite(text) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.roundRect(8, 8, 240, 48, 20);
+    ctx.fill();
+    ctx.strokeStyle = '#ff5e8e';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '900 26px Outfit, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 128, 33);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+    sp.scale.set(4.2, 1.1, 1);
+    return sp;
+  }
+
+  function buildNPCs() {
+    const colors = [0xff8fab, 0x38bdf8, 0xfbbf24, 0x34d399, 0xa855f7, 0xf87171, 0xffffff];
+    const callouts = ['GO!!', 'YOU GOT THIS!', 'HANAMI WORLD!', 'START HERE ▶', 'NICE JUMP!!', 'ONE!!'];
+
+    for (let i = 0; i < 48; i++) {
+      const g = new THREE.Group();
+      const col = colors[i % colors.length];
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.1, 0.45), new THREE.MeshLambertMaterial({ color: col }));
+      body.position.y = 1.15;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshLambertMaterial({ color: 0xffe0c8 }));
+      head.position.y = 2.0;
+      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.7, 0.2), new THREE.MeshLambertMaterial({ color: col }));
+      armL.position.set(-0.5, 1.25, 0);
+      const armR = armL.clone(); armR.position.set(0.5, 1.25, 0);
+      g.add(body, head, armL, armR);
+
+      const isCheerer = i < 22;
+      let sx, sy = 0, sz;
+      if (i < 16) {
+        // Framing the START Archway!
+        const side = i % 2 === 0 ? -1 : 1;
+        sx = side * (6.5 + Math.random() * 6);
+        sz = 8 + Math.random() * 12;
+        g.rotation.y = side * -Math.PI / 2;
+      } else if (i < 22) {
+        // Cheering at the GOAL Shrine!
+        const ang = (i - 16) * (Math.PI / 3);
+        sx = Math.cos(ang) * 6.5;
+        sy = 138;
+        sz = 116 + Math.sin(ang) * 6.5;
+      } else {
+        // Strolling citizens around Plaza
+        const ang = Math.random() * Math.PI * 2;
+        const rad = 16 + Math.random() * 24;
+        sx = Math.cos(ang) * rad;
+        sz = Math.sin(ang) * rad;
+      }
+      g.position.set(sx, sy, sz);
+
+      let bubble = null;
+      if (i % 5 === 0) {
+        bubble = createCalloutSprite(callouts[i % callouts.length]);
+        bubble.position.set(0, 3.1, 0);
+        g.add(bubble);
+      }
+
+      scene.add(g);
+      npcs.push({
+        group: g, armL, armR, bubble, isCheerer,
+        phase: Math.random() * Math.PI * 2,
+        walkAngle: Math.random() * Math.PI * 2,
+        originX: sx, originY: sy, originZ: sz
+      });
+    }
+  }
+
+  // ==================== 8. STYLIZED ARTICULATED CHARACTERS & VFX ====================
   function createNameplateSprite(name, hexColor) {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 64;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
     ctx.beginPath();
     ctx.roundRect(16, 10, 224, 44, 16);
     ctx.fill();
@@ -1245,10 +1230,29 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(name, 128, 33);
-    const tex = new THREE.CanvasTexture(c);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
     sp.scale.set(2.8, 0.7, 1);
     return sp;
+  }
+
+  function spawnSakuraBurst(pos, colorHex = 0xff8fab, count = 14) {
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.28, 0.08),
+        new THREE.MeshBasicMaterial({ color: colorHex })
+      );
+      m.position.copy(pos);
+      scene.add(m);
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 4 + Math.random() * 6;
+      burstParticles.push({
+        mesh: m,
+        vx: Math.cos(ang) * spd,
+        vy: 3 + Math.random() * 6,
+        vz: Math.sin(ang) * spd,
+        life: 0.65
+      });
+    }
   }
 
   function createPlayer(index, charIdx) {
@@ -1264,58 +1268,39 @@
     const skinMat = new THREE.MeshLambertMaterial({ color: char.skin });
     const hairMat = new THREE.MeshLambertMaterial({ color: char.hair });
 
-    // Torso
     const torso = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.95, 0.45), jacketMat);
-    torso.position.y = 1.25;
-    torso.castShadow = true;
-    model.add(torso);
-
-    // Jacket Accent Stripe
+    torso.position.y = 1.25; torso.castShadow = true; model.add(torso);
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.18, 0.47), accentMat);
-    stripe.position.y = 1.45;
-    model.add(stripe);
+    stripe.position.y = 1.45; model.add(stripe);
 
-    // Head
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.56), skinMat);
-    head.position.y = 2.05;
-    head.castShadow = true;
-    model.add(head);
-
-    // Hair / Signature Style
+    head.position.y = 2.05; head.castShadow = true; model.add(head);
     const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.25, 0.62), hairMat);
-    hairTop.position.y = 2.34;
-    model.add(hairTop);
+    hairTop.position.y = 2.34; model.add(hairTop);
 
+    // Unique Character Accessories
     if (char.style === 'shades') {
-      // T.Koi cool shades + gold headband
       const shades = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.14, 0.12), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
-      shades.position.set(0, 2.08, 0.28);
-      model.add(shades);
-      const band = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.1, 0.64), accentMat);
-      band.position.y = 2.26;
-      model.add(band);
-    } else if (char.style === 'ribbons') {
-      // Hanami twin ribbons
-      [-0.32, 0.32].forEach(rx => {
-        const rib = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.55, 0.14), accentMat);
-        rib.position.set(rx, 1.95, -0.28);
-        model.add(rib);
+      shades.position.set(0, 2.08, 0.28); model.add(shades);
+    } else if (char.style === 'twintails') {
+      [-0.36, 0.36].forEach(rx => {
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.65, 0.16), hairMat);
+        tail.position.set(rx, 1.95, -0.2); model.add(tail);
       });
-    } else if (char.style === 'ponytail') {
-      const pony = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.65, 0.22), hairMat);
-      pony.position.set(0, 1.95, -0.38);
-      model.add(pony);
-    } else if (char.style === 'scarf') {
-      const scarf = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.2, 0.55), accentMat);
-      scarf.position.y = 1.72;
-      model.add(scarf);
-    } else if (char.style === 'visor') {
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.1, 0.35), accentMat);
-      visor.position.set(0, 2.24, 0.32);
-      model.add(visor);
+    } else if (char.style === 'cap') {
+      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.1, 0.35), accentMat);
+      brim.position.set(0, 2.26, 0.32); model.add(brim);
+    } else if (char.style === 'starhair') {
+      const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), accentMat);
+      star.position.set(0.32, 2.35, 0.2); model.add(star);
+    } else if (char.style === 'headband') {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.12, 0.64), accentMat);
+      band.position.y = 2.24; model.add(band);
+    } else if (char.style === 'bow') {
+      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.18, 0.18), accentMat);
+      bow.position.set(0, 2.48, 0); model.add(bow);
     }
 
-    // Articulated Limbs (pivoting from shoulder/hip)
     const armL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.78, 0.24), jacketMat);
     armL.position.set(-0.52, 1.25, 0);
     const armR = armL.clone(); armR.position.set(0.52, 1.25, 0);
@@ -1324,20 +1309,17 @@
     const legR = legL.clone(); legR.position.set(0.2, 0.42, 0);
     model.add(armL, armR, legL, legR);
 
-    // Floating Nameplate
     const nameplate = createNameplateSprite(`P${index + 1} • ${char.name}`, char.badge);
     nameplate.position.set(0, 2.85 * char.scale, 0);
     root.add(nameplate);
 
-    // High-contrast circular drop-shadow reticle projected directly below player's feet
     const shadowReticle = new THREE.Mesh(
-      new THREE.RingGeometry(0.35, 0.68, 24),
+      new THREE.RingGeometry(0.35, 0.72, 24),
       new THREE.MeshBasicMaterial({ color: char.trailColor, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
     );
     shadowReticle.rotation.x = -Math.PI / 2;
     scene.add(shadowReticle);
 
-    // Glowing Air-Dash Trail Ring
     const dashAura = new THREE.Mesh(
       new THREE.SphereGeometry(0.95, 10, 10),
       new THREE.MeshBasicMaterial({ color: char.trailColor, transparent: true, opacity: 0, wireframe: true })
@@ -1347,16 +1329,16 @@
 
     scene.add(root);
 
-    const startX = index === 0 ? -2.2 : 2.2;
-    root.position.set(startX, 1.5, 18);
+    // Spawn facing directly toward the giant START Archway (+Z)
+    root.position.set(index === 0 ? -2.0 : 2.0, 1.2, 2);
 
     return {
       index, char, root, model, armL, armR, legL, legR, shadowReticle, dashAura,
       pos: root.position,
       vel: new THREE.Vector3(),
-      yaw: Math.PI, // Facing forward (+Z)
-      camYaw: Math.PI,
-      camPitch: 0.32,
+      yaw: 0,
+      camYaw: Math.PI, // Camera sits behind player looking toward +Z (START!)
+      camPitch: 0.28,
       grounded: false,
       coyoteTimer: 0,
       jumpBuffer: 0,
@@ -1365,10 +1347,8 @@
       dashTimer: 0,
       flipAngle: 0,
       checkpointIdx: 0,
-      currentZone: 0,
       prevJumpPressed: false,
       prevDashPressed: false,
-      prevSlamPressed: false,
       prevRespawnPressed: false,
       runCycle: 0,
       onPlatform: null,
@@ -1377,57 +1357,44 @@
   }
 
   function clearPlayers() {
-    players.forEach(p => {
-      scene.remove(p.root);
-      scene.remove(p.shadowReticle);
-    });
+    players.forEach(p => { scene.remove(p.root); scene.remove(p.shadowReticle); });
     players = [];
   }
 
   function spawnPlayers() {
     clearPlayers();
     players.push(createPlayer(0, STATE.p1CharIdx));
-    if (STATE.mode !== '1P') {
-      players.push(createPlayer(1, STATE.p2CharIdx));
-    }
+    if (STATE.mode !== '1P') players.push(createPlayer(1, STATE.p2CharIdx));
     updateHUDVisibility();
   }
 
-  // ==================== 9. DUALSENSE HAPTIC VIBRATION ====================
-  function triggerHaptics(playerIdx, duration = 100, strong = 0.4, weak = 0.3) {
+  // ==================== 9. HAPTICS & INPUT ====================
+  function triggerHaptics(playerIdx, duration = 90, strong = 0.4, weak = 0.3) {
     try {
       const pads = navigator.getGamepads ? navigator.getGamepads() : [];
       const pad = pads[playerIdx];
       if (pad && pad.vibrationActuator && pad.vibrationActuator.playEffect) {
-        pad.vibrationActuator.playEffect('dual-rumble', {
-          startDelay: 0,
-          duration,
-          weakMagnitude: weak,
-          strongMagnitude: strong
-        });
+        pad.vibrationActuator.playEffect('dual-rumble', { startDelay: 0, duration, weakMagnitude: weak, strongMagnitude: strong });
       }
     } catch (e) {}
   }
 
-  // ==================== 10. INPUT POLLING (PS5 DUALSENSE + KEYBOARD + TOUCH) ====================
   function getPlayerInput(pIdx) {
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     const pad = pads[pIdx];
 
     let moveX = 0, moveZ = 0, camX = 0, camY = 0;
-    let jump = false, dash = false, slam = false, respawn = false, tether = false;
+    let jump = false, dash = false, respawn = false, tether = false;
 
-    // Keyboard
     if (pIdx === 0) {
       if (keys['KeyW'] || touchState.up) moveZ -= 1;
       if (keys['KeyS'] || touchState.down) moveZ += 1;
       if (keys['KeyA'] || touchState.left) moveX -= 1;
       if (keys['KeyD'] || touchState.right) moveX += 1;
-      if (keys['KeyQ']) camX -= 1;
-      if (keys['KeyE']) camX += 1;
+      if (keys['KeyQ'] || (STATE.mode === '1P' && keys['ArrowLeft'])) camX -= 1;
+      if (keys['KeyE'] || (STATE.mode === '1P' && keys['ArrowRight'])) camX += 1;
       if (keys['Space'] || touchState.jump) jump = true;
       if (keys['ShiftLeft'] || touchState.dash) dash = true;
-      if (keys['KeyF']) slam = true;
       if (keys['KeyR']) respawn = true;
       if (keys['KeyT']) tether = true;
     } else {
@@ -1437,40 +1404,35 @@
       if (keys['ArrowRight']) moveX += 1;
       if (keys['KeyJ']) camX -= 1;
       if (keys['KeyL']) camX += 1;
-      if (keys['Enter'] || keys['ShiftRight']) jump = true;
-      if (keys['Slash']) dash = true;
-      if (keys['Period']) slam = true;
+      if (keys['Enter'] || keys['ControlRight']) jump = true;
+      if (keys['ShiftRight'] || keys['Slash']) dash = true;
       if (keys['Backspace']) respawn = true;
       if (keys['KeyT']) tether = true;
     }
 
-    // PS5 DualSense Controller
     if (pad) {
       const dz = 0.18;
       const lx = Math.abs(pad.axes[0]) > dz ? pad.axes[0] : 0;
       const ly = Math.abs(pad.axes[1]) > dz ? pad.axes[1] : 0;
       const rx = Math.abs(pad.axes[2]) > dz ? pad.axes[2] : 0;
       const ry = Math.abs(pad.axes[3]) > dz ? pad.axes[3] : 0;
-
       if (lx !== 0) moveX = lx;
       if (ly !== 0) moveZ = ly;
       if (rx !== 0) camX = rx;
       if (ry !== 0) camY = ry;
 
-      // D-Pad fallback
       if (pad.buttons[12]?.pressed) moveZ = -1;
       if (pad.buttons[13]?.pressed) moveZ = 1;
       if (pad.buttons[14]?.pressed) moveX = -1;
       if (pad.buttons[15]?.pressed) moveX = 1;
 
-      if (pad.buttons[0]?.pressed) jump = true;      // Cross (X)
-      if (pad.buttons[1]?.pressed) dash = true;      // Circle (O)
-      if (pad.buttons[2]?.pressed) slam = true;      // Square (□)
-      if (pad.buttons[3]?.pressed) respawn = true;   // Triangle (△)
+      if (pad.buttons[0]?.pressed) jump = true; // Cross (X)
+      if (pad.buttons[1]?.pressed || pad.buttons[7]?.pressed) dash = true; // Circle (O) or R2
+      if (pad.buttons[3]?.pressed) respawn = true; // Triangle (△)
       if (pad.buttons[4]?.pressed && pad.buttons[5]?.pressed) tether = true; // L1 + R1
     }
 
-    return { moveX, moveZ, camX, camY, jump, dash, slam, respawn, tether };
+    return { moveX, moveZ, camX, camY, jump, dash, respawn, tether };
   }
 
   function pollGamepadStatusAndMenus(dt) {
@@ -1486,17 +1448,14 @@
         dot.className = 'w-2 h-2 rounded-full bg-slate-500';
         st.lastChild.textContent = ` P${i + 1} PS5: Keyboard`;
       }
-
       if (!pad) continue;
 
-      // Options button (9) toggles Pause during gameplay
       const optPressed = !!pad.buttons[9]?.pressed;
       if (optPressed && !padDebounce[i].options && (STATE.screen === 'PLAYING' || STATE.screen === 'PAUSED')) {
         togglePause();
       }
       padDebounce[i].options = optPressed;
 
-      // Lobby Character Select Navigation
       if (STATE.screen === 'LOBBY') {
         if (i === 1 && STATE.mode === '1P') continue;
         padDebounce[i].left = Math.max(0, padDebounce[i].left - dt);
@@ -1522,16 +1481,13 @@
         const cross = !!pad.buttons[0]?.pressed;
         const circle = !!pad.buttons[1]?.pressed;
         if (cross && !padDebounce[i].cross) {
-          if (i === 0) STATE.p1Ready = true;
-          else STATE.p2Ready = true;
+          if (i === 0) STATE.p1Ready = true; else STATE.p2Ready = true;
           renderCharGrid();
-          // Auto-start if all active players ready
           if (STATE.mode === '1P' && STATE.p1Ready) startGame();
           else if (STATE.mode !== '1P' && STATE.p1Ready && STATE.p2Ready) startGame();
         }
         if (circle && !padDebounce[i].circle) {
-          if (i === 0) STATE.p1Ready = false;
-          else STATE.p2Ready = false;
+          if (i === 0) STATE.p1Ready = false; else STATE.p2Ready = false;
           renderCharGrid();
         }
         padDebounce[i].cross = cross;
@@ -1540,43 +1496,40 @@
     }
   }
 
-  // ==================== 11. PLAYER PHYSICS & PLATFORM INTERACTION ====================
+  // ==================== 10. SUPER-FUN & FORGIVING PLAYER PHYSICS ====================
   function respawnPlayer(p) {
-    const cp = STATE.difficulty === 'IMPOSSIBLE' ? checkpoints[0] : checkpoints[p.checkpointIdx];
+    const cp = checkpoints[p.checkpointIdx] || checkpoints[0];
     p.pos.set(cp.x + (p.index === 0 ? -1.4 : 1.4), cp.y + 1.5, cp.z);
     p.vel.set(0, 0, 0);
     p.jumpsLeft = 2;
     p.dashCooldown = 0;
     p.dashTimer = 0;
-    STATE.falls++;
-    triggerHaptics(p.index, 180, 0.7, 0.4);
+    triggerHaptics(p.index, 120, 0.5, 0.3);
   }
 
   function updatePlatforms(dt) {
+    const speedMult = STATE.difficulty === 'PRO' ? 1.45 : 0.95;
     for (const pl of platforms) {
       pl.prevX = pl.mesh.position.x;
       pl.prevY = pl.mesh.position.y;
       pl.prevZ = pl.mesh.position.z;
 
       if (pl.type === 'moving') {
-        const offset = Math.sin(worldTime * pl.moveSpeed + pl.movePhase) * pl.moveAmp;
+        const offset = Math.sin(worldTime * pl.moveSpeed * speedMult + pl.movePhase) * pl.moveAmp;
         if (pl.moveAxis === 'x') pl.mesh.position.x = pl.baseX + offset;
         else if (pl.moveAxis === 'z') pl.mesh.position.z = pl.baseZ + offset;
-        else pl.mesh.position.y = pl.baseY + offset;
       } else if (pl.type === 'rotating') {
-        pl.mesh.rotation.y += pl.rotSpeed * dt;
+        pl.mesh.rotation.y += pl.rotSpeed * speedMult * dt;
       } else if (pl.type === 'vanishing') {
         if (pl.vanishTimer > 0) {
           pl.vanishTimer -= dt;
-          // Rapid shake & flicker warning
-          pl.mesh.position.x = pl.baseX + (Math.random() - 0.5) * 0.22;
-          pl.mesh.material.opacity = 0.25 + Math.abs(Math.sin(worldTime * 35)) * 0.55;
+          pl.mesh.position.x = pl.baseX + (Math.random() - 0.5) * 0.16;
+          pl.mesh.material.opacity = 0.3 + Math.abs(Math.sin(worldTime * 28)) * 0.5;
           if (pl.vanishTimer <= 0) {
             pl.active = false;
             pl.mesh.visible = false;
             pl.vanishTimer = -2;
-            pl.respawnTimer = 3.0;
-            AudioEngine.playSFX('glass');
+            pl.respawnTimer = 2.4;
           }
         } else if (pl.vanishTimer === -2) {
           pl.respawnTimer -= dt;
@@ -1584,7 +1537,7 @@
             pl.active = true;
             pl.mesh.visible = true;
             pl.mesh.position.x = pl.baseX;
-            pl.mesh.material.opacity = 0.72;
+            pl.mesh.material.opacity = 0.78;
             pl.vanishTimer = -1;
           }
         }
@@ -1595,37 +1548,35 @@
       pl.vz = (pl.mesh.position.z - pl.prevZ) / Math.max(dt, 0.001);
     }
 
-    // Update Sweepers
     for (const sw of sweepers) {
-      sw.angle += sw.speed * dt;
+      sw.angle += sw.speed * speedMult * dt;
       sw.group.rotation.y = sw.angle;
     }
   }
 
   function updatePlayer(p, dt) {
     const inp = getPlayerInput(p.index);
+    const isFun = STATE.difficulty === 'FUN';
 
     // Camera Rotation
     if (STATE.mode !== '2P_SAME') {
-      p.camYaw -= inp.camX * 2.4 * dt;
-      p.camPitch = Math.max(0.08, Math.min(1.15, p.camPitch + inp.camY * 1.6 * dt));
+      p.camYaw -= inp.camX * 2.5 * dt;
+      p.camPitch = Math.max(0.08, Math.min(1.1, p.camPitch + inp.camY * 1.6 * dt));
     }
 
-    // Same-Screen Tether Warp
-    if (STATE.mode === '2P_SAME' && inp.tether && players.length === 2) {
+    // 2P Shared Camera Partner Warp (Manual or Auto-warp if too far behind)
+    if (STATE.mode === '2P_SAME' && players.length === 2) {
       const other = players[1 - p.index];
-      if (other.pos.y > p.pos.y + 3) {
-        p.pos.set(other.pos.x + 1.5, other.pos.y + 1.2, other.pos.z);
+      if ((inp.tether && other.pos.y > p.pos.y + 2) || (other.pos.y - p.pos.y > 26)) {
+        p.pos.set(other.pos.x + 1.8, other.pos.y + 1.5, other.pos.z);
         p.vel.set(0, 0, 0);
         AudioEngine.playSFX('dash');
       }
     }
 
-    // Respawn Button
     if (inp.respawn && !p.prevRespawnPressed) respawnPlayer(p);
     p.prevRespawnPressed = inp.respawn;
 
-    // Cooldowns
     p.dashCooldown = Math.max(0, p.dashCooldown - dt);
     if (p.dashTimer > 0) p.dashTimer -= dt;
 
@@ -1637,134 +1588,97 @@
       .addScaledVector(forward, -inp.moveZ)
       .addScaledVector(right, inp.moveX);
 
-    const moveSpeed = 13.5;
+    const moveSpeed = isFun ? 16.0 : 14.5;
     if (moveDir.lengthSq() > 0.01) {
       moveDir.normalize();
       if (p.dashTimer <= 0) {
-        const accel = p.grounded ? 14 : 7.5;
+        const accel = p.grounded ? 15 : 9.5;
         p.vel.x = THREE.MathUtils.lerp(p.vel.x, moveDir.x * moveSpeed, Math.min(1, accel * dt));
         p.vel.z = THREE.MathUtils.lerp(p.vel.z, moveDir.z * moveSpeed, Math.min(1, accel * dt));
       }
-      // Smooth character facing
       const targetYaw = Math.atan2(moveDir.x, moveDir.z);
       let diff = targetYaw - p.yaw;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      p.yaw += diff * Math.min(1, 12 * dt);
+      p.yaw += diff * Math.min(1, 13 * dt);
     } else if (p.dashTimer <= 0) {
-      const friction = p.grounded ? 12 : 2.5;
+      const friction = p.grounded ? 12 : 3.2;
       p.vel.x = THREE.MathUtils.lerp(p.vel.x, 0, Math.min(1, friction * dt));
       p.vel.z = THREE.MathUtils.lerp(p.vel.z, 0, Math.min(1, friction * dt));
     }
 
-    // Wind Gust Zones
-    for (const wz of windZones) {
-      if (Math.abs(p.pos.x - wz.x) < wz.hw && Math.abs(p.pos.y - wz.y) < wz.hh && Math.abs(p.pos.z - wz.z) < wz.hd) {
-        p.vel.x += wz.fx * dt;
-        p.vel.z += wz.fz * dt;
-      }
-    }
-
-    // Jump Input Buffering & Coyote Time
+    // Coyote Time (0.22s) & Jump Buffering (0.15s)
     const jumpJustPressed = inp.jump && !p.prevJumpPressed;
     p.prevJumpPressed = inp.jump;
-    if (jumpJustPressed) p.jumpBuffer = 0.13;
+    if (jumpJustPressed) p.jumpBuffer = 0.15;
     else p.jumpBuffer = Math.max(0, p.jumpBuffer - dt);
 
-    if (p.grounded) p.coyoteTimer = 0.12;
+    if (p.grounded) p.coyoteTimer = 0.22;
     else p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
 
-    // Wall-Kick Check
-    let nearWallNormalX = 0;
-    if (!p.grounded) {
-      for (const w of wallKickWalls) {
-        if (Math.abs(p.pos.y - w.y) < w.hh && Math.abs(p.pos.z - w.z) < w.hd) {
-          const dx = p.pos.x - w.x;
-          if (Math.abs(dx) < w.hw + 0.9) {
-            nearWallNormalX = dx > 0 ? 1 : -1;
-            if (p.vel.y < -3) p.vel.y = -3; // Wall slide
-          }
-        }
-      }
-    }
+    // STRONG, SNAPPY JUMP POWER (~6.5+ units high!)
+    const primaryJumpVel = isFun ? 21.5 : 19.8;
+    const doubleJumpVel = isFun ? 19.5 : 18.0;
 
     if (p.jumpBuffer > 0) {
       if (p.coyoteTimer > 0) {
-        p.vel.y = 15.8;
+        p.vel.y = primaryJumpVel;
         p.grounded = false;
         p.coyoteTimer = 0;
         p.jumpBuffer = 0;
         p.jumpsLeft = 1;
         AudioEngine.playSFX('jump');
         triggerHaptics(p.index, 65, 0.25, 0.35);
-      } else if (nearWallNormalX !== 0) {
-        p.vel.y = 16.5;
-        p.vel.x = nearWallNormalX * 13.5;
-        p.jumpBuffer = 0;
-        p.jumpsLeft = 1;
-        p.flipAngle = Math.PI * 2;
-        AudioEngine.playSFX('doubleJump');
-        triggerHaptics(p.index, 90, 0.4, 0.4);
       } else if (p.jumpsLeft > 0) {
-        p.vel.y = 14.5;
+        p.vel.y = doubleJumpVel;
         p.jumpsLeft--;
         p.jumpBuffer = 0;
         p.flipAngle = Math.PI * 2;
+        spawnSakuraBurst(p.pos, 0xff8fab, 12);
         AudioEngine.playSFX('doubleJump');
-        triggerHaptics(p.index, 80, 0.3, 0.45);
+        triggerHaptics(p.index, 85, 0.35, 0.45);
       }
     }
 
-    // Air-Dash
+    // Effortless Air-Dash / Speed Boost
     const dashJustPressed = inp.dash && !p.prevDashPressed;
     p.prevDashPressed = inp.dash;
     if (dashJustPressed && p.dashCooldown <= 0) {
       const dx = Math.sin(p.yaw);
       const dz = Math.cos(p.yaw);
-      p.vel.x = dx * 26;
-      p.vel.z = dz * 26;
-      p.vel.y = Math.max(p.vel.y, 4.5);
-      p.dashTimer = 0.2;
-      p.dashCooldown = 1.35;
+      p.vel.x = dx * 28;
+      p.vel.z = dz * 28;
+      p.vel.y = Math.max(p.vel.y, 7.0);
+      p.dashTimer = 0.22;
+      p.dashCooldown = isFun ? 0.95 : 1.25;
+      spawnSakuraBurst(p.pos, p.char.trailColor, 10);
       AudioEngine.playSFX('dash');
-      triggerHaptics(p.index, 110, 0.55, 0.5);
-      showSpeedLines(0.32);
+      triggerHaptics(p.index, 100, 0.5, 0.45);
+      showSpeedLines(0.28);
     }
 
-    // Ground-Slam / Precision Drop
-    const slamJustPressed = inp.slam && !p.prevSlamPressed;
-    p.prevSlamPressed = inp.slam;
-    if (slamJustPressed && !p.grounded) {
-      p.vel.x *= 0.15;
-      p.vel.z *= 0.15;
-      p.vel.y = -28;
-    }
+    // Smooth Fun Gravity
+    p.vel.y -= 32 * dt;
+    if (p.vel.y < -42) p.vel.y = -42;
 
-    // Gravity
-    p.vel.y -= 36 * dt;
-    if (p.vel.y < -48) p.vel.y = -48;
-
-    // Inherit Moving Platform Velocity
     if (p.grounded && p.onPlatform && p.onPlatform.active) {
       p.pos.x += p.onPlatform.vx * dt;
       p.pos.y += p.onPlatform.vy * dt;
       p.pos.z += p.onPlatform.vz * dt;
     }
 
-    // Integrate Position
     const prevY = p.pos.y;
     p.pos.x += p.vel.x * dt;
     p.pos.y += p.vel.y * dt;
     p.pos.z += p.vel.z * dt;
 
-    // Platform Collision & Drop-Shadow Raycast
+    // Forgiving Platform Collision + Subtle Ledge Assist
     p.grounded = false;
     p.onPlatform = null;
     let highestBelow = -999;
 
     for (const pl of platforms) {
       if (!pl.active) continue;
-      // Local coordinates for rotating platforms
       let lx = p.pos.x - pl.mesh.position.x;
       let lz = p.pos.z - pl.mesh.position.z;
       if (pl.type === 'rotating') {
@@ -1775,15 +1689,14 @@
         lx = rx; lz = rz;
       }
 
-      const hw = pl.w / 2 + 0.35;
-      const hd = pl.d / 2 + 0.35;
+      const hw = pl.w / 2 + 0.55; // Forgiving wide hitbox!
+      const hd = pl.d / 2 + 0.55;
       if (Math.abs(lx) <= hw && Math.abs(lz) <= hd) {
         const topY = pl.mesh.position.y + pl.h / 2;
-        if (topY <= p.pos.y + 0.4 && topY > highestBelow) {
-          highestBelow = topY;
-        }
-        // Landing check
-        if (p.vel.y <= 0 && prevY >= topY - 0.55 && p.pos.y <= topY + 0.25) {
+        if (topY <= p.pos.y + 0.5 && topY > highestBelow) highestBelow = topY;
+
+        // Standard landing OR subtle ledge-assist pop-up (within 0.95u of top)
+        if (p.vel.y <= 1.5 && prevY >= topY - 0.95 && p.pos.y <= topY + 0.35) {
           p.pos.y = topY;
           p.vel.y = 0;
           p.grounded = true;
@@ -1791,19 +1704,19 @@
           p.onPlatform = pl;
 
           if (pl.type === 'bounce') {
-            p.vel.y = pl.bouncePower;
+            p.vel.y = pl.bouncePower * (isFun ? 1.08 : 1.0);
             p.grounded = false;
             p.jumpsLeft = 1;
+            spawnSakuraBurst(p.pos, 0xfde047, 16);
             AudioEngine.playSFX('bounce');
             triggerHaptics(p.index, 140, 0.7, 0.6);
           } else if (pl.type === 'vanishing' && pl.vanishTimer === -1) {
-            pl.vanishTimer = 0.55; // Cracks & disappears in 0.55s!
+            pl.vanishTimer = isFun ? 1.35 : 0.85; // Generous time to hop across!
           }
         }
       }
     }
 
-    // Update Drop-Shadow Reticle directly below feet
     if (highestBelow > -900) {
       p.shadowReticle.visible = true;
       p.shadowReticle.position.set(p.pos.x, highestBelow + 0.06, p.pos.z);
@@ -1811,250 +1724,266 @@
       p.shadowReticle.visible = false;
     }
 
-    // Sweeper Knockback Collision
+    // Gentle Sweeper Knockback
     for (const sw of sweepers) {
-      if (Math.abs(p.pos.y - sw.y) < 1.5) {
-        const dx = p.pos.x - sw.x;
-        const dz = p.pos.z - sw.z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < sw.halfLen + 0.4) {
+      if (Math.abs(p.pos.y - sw.y) < 1.35) {
+        const dx = p.pos.x - sw.x, dz = p.pos.z - sw.z;
+        if (Math.hypot(dx, dz) < sw.halfLen + 0.3) {
           const c = Math.cos(-sw.angle), s = Math.sin(-sw.angle);
-          const localZ = dx * s + dz * c;
-          if (Math.abs(localZ) < 0.85) {
-            const pushAng = Math.atan2(dz, dx);
-            p.vel.x = Math.cos(pushAng) * 22;
-            p.vel.z = Math.sin(pushAng) * 22;
-            p.vel.y = 10;
-            AudioEngine.playSFX('hit');
-            triggerHaptics(p.index, 220, 0.9, 0.7);
+          if (Math.abs(dx * s + dz * c) < 0.75) {
+            const ang = Math.atan2(dz, dx);
+            p.vel.x = Math.cos(ang) * 14;
+            p.vel.z = Math.sin(ang) * 14;
+            p.vel.y = 9;
+            triggerHaptics(p.index, 150, 0.7, 0.5);
           }
         }
       }
     }
 
-    // Checkpoint & Zone Detection
-    for (const cp of checkpoints) {
-      const dist = Math.hypot(p.pos.x - cp.x, p.pos.y - cp.y, p.pos.z - cp.z);
-      if (dist < 4.5 && cp.id > p.checkpointIdx) {
-        p.checkpointIdx = cp.id;
-        p.currentZone = cp.zoneIdx;
-        AudioEngine.playSFX('checkpoint');
-        triggerHaptics(p.index, 180, 0.5, 0.8);
-        triggerImpactFlash();
-        showZoneBanner(`CHECKPOINT REACHED`, cp.name);
+    // Collectible Sakura Rings
+    for (const coin of coins) {
+      if (!coin.collected && Math.hypot(p.pos.x - coin.x, p.pos.y + 1.0 - coin.y, p.pos.z - coin.z) < 2.2) {
+        coin.collected = true;
+        coin.mesh.visible = false;
+        STATE.coins++;
+        spawnSakuraBurst(coin.mesh.position, 0xff8fab, 10);
+        AudioEngine.playSFX('coin');
       }
     }
 
-    // Summit Victory Check (360m+)
-    if (p.pos.y >= 360.2 && Math.hypot(p.pos.x, p.pos.z) < 9 && !p.won) {
+    // Auto-Checkpoints
+    for (const cp of checkpoints) {
+      if (cp.id > p.checkpointIdx && Math.hypot(p.pos.x - cp.x, p.pos.y - cp.y, p.pos.z - cp.z) < 5.5) {
+        p.checkpointIdx = cp.id;
+        spawnSakuraBurst(p.pos, 0x34d399, 24);
+        AudioEngine.playSFX('checkpoint');
+        triggerHaptics(p.index, 160, 0.5, 0.7);
+        triggerImpactFlash();
+        showZoneBanner(`CHECKPOINT ${cp.id} / 6 REACHED!`, cp.name);
+      }
+    }
+
+    // GOAL Shrine Victory Check
+    if (!STATE.freeRoam && !p.won && Math.hypot(p.pos.x - goalPos.x, p.pos.y - goalPos.y, p.pos.z - goalPos.z) < 9.5) {
       p.won = true;
+      spawnSakuraBurst(goalPos, 0xfde047, 45);
       triggerVictory(p);
     }
 
-    // Fall into Abyss Respawn
-    if (p.pos.y < -22) {
-      respawnPlayer(p);
-    }
+    // Fall Respawn
+    if (p.pos.y < -15) respawnPlayer(p);
 
-    // Character Articulated Animations
+    // Character Animations
     p.root.rotation.y = p.yaw;
-    const horizSpeed = Math.hypot(p.vel.x, p.vel.z);
-    if (p.grounded && horizSpeed > 0.8) {
-      p.runCycle += dt * horizSpeed * 1.1;
-      const swing = Math.sin(p.runCycle) * 0.85;
-      p.legL.rotation.x = swing;
-      p.legR.rotation.x = -swing;
-      p.armL.rotation.x = -swing * 0.8;
-      p.armR.rotation.x = swing * 0.8;
+    const spd = Math.hypot(p.vel.x, p.vel.z);
+    if (p.grounded && spd > 0.8) {
+      p.runCycle += dt * spd * 1.05;
+      const sw = Math.sin(p.runCycle) * 0.85;
+      p.legL.rotation.x = sw; p.legR.rotation.x = -sw;
+      p.armL.rotation.x = -sw * 0.8; p.armR.rotation.x = sw * 0.8;
     } else if (!p.grounded) {
-      p.legL.rotation.x = -0.45;
-      p.legR.rotation.x = 0.35;
-      p.armL.rotation.x = -2.2;
-      p.armR.rotation.x = -2.2;
+      p.legL.rotation.x = -0.4; p.legR.rotation.x = 0.35;
+      p.armL.rotation.x = -2.1; p.armR.rotation.x = -2.1;
     } else {
-      p.legL.rotation.x *= 0.85;
-      p.legR.rotation.x *= 0.85;
-      p.armL.rotation.x *= 0.85;
-      p.armR.rotation.x *= 0.85;
+      p.legL.rotation.x *= 0.85; p.legR.rotation.x *= 0.85;
+      p.armL.rotation.x *= 0.85; p.armR.rotation.x *= 0.85;
     }
 
-    // Double-jump mid-air flip
     if (p.flipAngle > 0) {
       p.flipAngle = Math.max(0, p.flipAngle - dt * 15);
       p.model.rotation.x = p.flipAngle;
     } else if (p.dashTimer > 0) {
-      p.model.rotation.x = 0.45; // Forward lunge
+      p.model.rotation.x = 0.42;
     } else {
       p.model.rotation.x = 0;
     }
-
     p.dashAura.material.opacity = p.dashTimer > 0 ? 0.65 : 0;
   }
 
-  // ==================== 12. CAMERAS & SPLIT-SCREEN / SAME-SCREEN RENDERING ====================
-  function updateCamerasAndRender() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+  // ==================== 11. LIVE DIRECTIONAL COMPASS & HUD ====================
+  function updateCompassForPlayer(p, cam, suffix) {
+    const nextCp = checkpoints[Math.min(checkpoints.length - 1, p.checkpointIdx + 1)];
+    const target = (p.checkpointIdx >= checkpoints.length - 1) ? goalPos : nextCp;
 
+    const cpDist = Math.round(Math.hypot(target.x - p.pos.x, target.y - p.pos.y, target.z - p.pos.z));
+    const goalDist = Math.round(Math.hypot(goalPos.x - p.pos.x, goalPos.y - p.pos.y, goalPos.z - p.pos.z));
+
+    document.getElementById(`compass-cp-${suffix}`).textContent =
+      (p.checkpointIdx >= checkpoints.length - 1) ? `▶ FINAL GOAL: ${goalDist}m` : `▶ NEXT CP: ${cpDist}m`;
+    document.getElementById(`compass-goal-${suffix}`).textContent = `★ GOAL: ${goalDist}m`;
+    document.getElementById(`compass-stage-${suffix}`).textContent = `STAGE ${p.checkpointIdx} / 6`;
+    document.getElementById(`compass-bar-${suffix}`).style.width = `${Math.max(5, (p.checkpointIdx / 6) * 100)}%`;
+
+    // Calculate relative angle between camera forward and target direction
+    const camDir = new THREE.Vector3();
+    cam.getWorldDirection(camDir);
+    const camAngle = Math.atan2(camDir.x, camDir.z);
+    const targetAngle = Math.atan2(target.x - p.pos.x, target.z - p.pos.z);
+    let relDeg = ((camAngle - targetAngle) * 180) / Math.PI;
+    document.getElementById(`compass-arrow-${suffix}`).style.transform = `rotate(${relDeg}deg)`;
+  }
+
+  function updateHUD() {
+    document.getElementById('hud-timer').textContent = formatTime(STATE.timer);
+    document.getElementById('hud-coins').textContent = `🌸 ${STATE.coins}`;
+
+    if (players[0]) {
+      const p1 = players[0];
+      document.getElementById('hud-p1-name').textContent = `P1 • ${p1.char.name.toUpperCase()}`;
+      document.getElementById('hud-p1-alt').textContent = `${Math.max(0, Math.floor(p1.pos.y))}m`;
+      document.getElementById('hud-p1-dash').style.width = `${Math.max(0, (1 - p1.dashCooldown / 1.0) * 100)}%`;
+      document.getElementById('hud-p1-cp').textContent = p1.checkpointIdx === 0 ? 'START' : `CP ${p1.checkpointIdx}/6`;
+      updateCompassForPlayer(p1, STATE.mode === '2P_SAME' ? sharedCam : camP1, 'p1');
+
+      // Move bright Emerald Light Pillar to P1's next checkpoint!
+      const nextCp = checkpoints[Math.min(checkpoints.length - 1, p1.checkpointIdx + 1)];
+      if (nextCpPillar && nextCp) {
+        nextCpPillar.visible = p1.checkpointIdx < checkpoints.length - 1;
+        nextCpPillar.position.set(nextCp.x, nextCp.y + 100, nextCp.z);
+      }
+    }
+
+    if (players[1]) {
+      const p2 = players[1];
+      document.getElementById('hud-p2-name').textContent = `P2 • ${p2.char.name.toUpperCase()}`;
+      document.getElementById('hud-p2-alt').textContent = `${Math.max(0, Math.floor(p2.pos.y))}m`;
+      document.getElementById('hud-p2-dash').style.width = `${Math.max(0, (1 - p2.dashCooldown / 1.0) * 100)}%`;
+      document.getElementById('hud-p2-cp').textContent = p2.checkpointIdx === 0 ? 'START' : `CP ${p2.checkpointIdx}/6`;
+      if (STATE.mode === '2P_SPLIT') updateCompassForPlayer(p2, camP2, 'p2');
+    }
+  }
+
+  // ==================== 12. CAMERAS & RENDERING ====================
+  function positionFollowCam(cam, p) {
+    const dist = 12.5;
+    const tx = p.pos.x + Math.sin(p.camYaw) * Math.cos(p.camPitch) * dist;
+    const ty = p.pos.y + 2.6 + Math.sin(p.camPitch) * dist;
+    const tz = p.pos.z + Math.cos(p.camYaw) * Math.cos(p.camPitch) * dist;
+    cam.position.lerp(new THREE.Vector3(tx, ty, tz), 0.16);
+    cam.lookAt(p.pos.x, p.pos.y + 2.0, p.pos.z);
+  }
+
+  function updateCamerasAndRender() {
+    const w = window.innerWidth, h = window.innerHeight;
     if (STATE.screen === 'LOBBY') {
-      // Dramatic Orbiting City Camera on Title Screen
       const ang = worldTime * 0.14;
-      sharedCam.aspect = w / h;
-      sharedCam.updateProjectionMatrix();
-      sharedCam.position.set(Math.sin(ang) * 58, 32 + Math.sin(worldTime * 0.3) * 8, Math.cos(ang) * 58);
-      sharedCam.lookAt(0, 16, 0);
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, w, h);
+      sharedCam.aspect = w / h; sharedCam.updateProjectionMatrix();
+      sharedCam.position.set(Math.sin(ang) * 54, 28 + Math.sin(worldTime * 0.3) * 6, 16 + Math.cos(ang) * 54);
+      sharedCam.lookAt(0, 14, 16);
+      renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h);
       renderer.render(scene, sharedCam);
       return;
     }
 
     if (STATE.mode === '1P' && players[0]) {
       positionFollowCam(camP1, players[0]);
-      camP1.aspect = w / h;
-      camP1.updateProjectionMatrix();
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, w, h);
+      camP1.aspect = w / h; camP1.updateProjectionMatrix();
+      renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h);
       renderer.render(scene, camP1);
     } else if (STATE.mode === '2P_SPLIT' && players.length === 2) {
       const halfW = Math.floor(w / 2);
       renderer.setScissorTest(true);
 
-      // Left Half: P1
       positionFollowCam(camP1, players[0]);
-      camP1.aspect = halfW / h;
-      camP1.updateProjectionMatrix();
-      renderer.setViewport(0, 0, halfW, h);
-      renderer.setScissor(0, 0, halfW, h);
+      camP1.aspect = halfW / h; camP1.updateProjectionMatrix();
+      renderer.setViewport(0, 0, halfW, h); renderer.setScissor(0, 0, halfW, h);
       renderer.render(scene, camP1);
 
-      // Right Half: P2
       positionFollowCam(camP2, players[1]);
-      camP2.aspect = (w - halfW) / h;
-      camP2.updateProjectionMatrix();
-      renderer.setViewport(halfW, 0, w - halfW, h);
-      renderer.setScissor(halfW, 0, w - halfW, h);
+      camP2.aspect = (w - halfW) / h; camP2.updateProjectionMatrix();
+      renderer.setViewport(halfW, 0, w - halfW, h); renderer.setScissor(halfW, 0, w - halfW, h);
       renderer.render(scene, camP2);
     } else if (STATE.mode === '2P_SAME' && players.length === 2) {
-      // Dynamic Shared Camera framing both P1 and P2 together
       const p1 = players[0], p2 = players[1];
       const mid = new THREE.Vector3().addVectors(p1.pos, p2.pos).multiplyScalar(0.5);
       const dist = p1.pos.distanceTo(p2.pos);
       const zoom = Math.max(15, Math.min(46, 14 + dist * 1.15));
-
-      const targetPos = new THREE.Vector3(mid.x, mid.y + zoom * 0.52, mid.z - zoom * 0.92);
-      sharedCam.position.lerp(targetPos, 0.1);
-      sharedCam.lookAt(mid.x, mid.y + 1.5, mid.z);
-      sharedCam.aspect = w / h;
-      sharedCam.updateProjectionMatrix();
-
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, w, h);
+      sharedCam.position.lerp(new THREE.Vector3(mid.x, mid.y + zoom * 0.52, mid.z - zoom * 0.92), 0.12);
+      sharedCam.lookAt(mid.x, mid.y + 1.8, mid.z);
+      sharedCam.aspect = w / h; sharedCam.updateProjectionMatrix();
+      renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h);
       renderer.render(scene, sharedCam);
     }
   }
 
-  function positionFollowCam(cam, p) {
-    const dist = 12.5;
-    const tx = p.pos.x + Math.sin(p.camYaw) * Math.cos(p.camPitch) * dist;
-    const ty = p.pos.y + 2.4 + Math.sin(p.camPitch) * dist;
-    const tz = p.pos.z + Math.cos(p.camYaw) * Math.cos(p.camPitch) * dist;
-    cam.position.lerp(new THREE.Vector3(tx, ty, tz), 0.16);
-    cam.lookAt(p.pos.x, p.pos.y + 2.0, p.pos.z);
-  }
-
-  // ==================== 13. WORLD AMBIENT ANIMATIONS ====================
+  // ==================== 13. WORLD AMBIENT & VFX LOOP ====================
   function updateWorldAmbient(dt) {
-    // Drifting 1,600 Sakura Petals
     const pos = sakuraParticles.geometry.attributes.position;
     const speeds = sakuraParticles.geometry.userData.speeds;
     for (let i = 0; i < pos.count; i++) {
-      let y = pos.getY(i) - speeds[i] * 4.5 * dt;
-      let x = pos.getX(i) + Math.sin(worldTime + i) * 2.2 * dt;
-      if (y < 0) y = 380;
+      let y = pos.getY(i) - speeds[i] * 4.2 * dt;
+      let x = pos.getX(i) + Math.sin(worldTime + i) * 2.0 * dt;
+      if (y < 0) y = 220;
       pos.setXYZ(i, x, y, pos.getZ(i));
     }
     pos.needsUpdate = true;
 
-    // Skytrain orbiting city
-    if (skytrainGroup) skytrainGroup.rotation.y += dt * 0.25;
+    if (skytrainGroup) skytrainGroup.rotation.y += dt * 0.24;
+    if (cloudsGroup) cloudsGroup.rotation.y += dt * 0.01;
 
-    // Drifting Clouds
-    if (cloudsGroup) cloudsGroup.rotation.y += dt * 0.012;
-
-    // Summit Crown spin
-    const crown = scene.getObjectByName('summitCrown');
-    if (crown) {
-      crown.rotation.y += dt * 1.4;
-      crown.position.y = 366 + Math.sin(worldTime * 2.5) * 0.8;
+    const trophy = scene.getObjectByName('goalTrophy');
+    if (trophy) {
+      trophy.rotation.y += dt * 1.6;
+      trophy.position.y = 143 + Math.sin(worldTime * 2.5) * 0.8;
     }
 
-    // Animated NPCs
+    for (const a of guideArrows) {
+      a.mesh.position.y = a.baseY + Math.sin(worldTime * 3.8 + a.phase) * 0.45;
+    }
+
+    for (const c of coins) {
+      if (!c.collected) c.mesh.rotation.y += dt * 2.2;
+    }
+
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const bp = burstParticles[i];
+      bp.life -= dt;
+      bp.mesh.position.x += bp.vx * dt;
+      bp.mesh.position.y += bp.vy * dt;
+      bp.mesh.position.z += bp.vz * dt;
+      bp.vy -= 14 * dt;
+      bp.mesh.rotation.x += dt * 6;
+      if (bp.life <= 0) {
+        scene.remove(bp.mesh);
+        burstParticles.splice(i, 1);
+      }
+    }
+
     for (const n of npcs) {
       n.phase += dt * 6;
       if (n.isCheerer) {
         n.armL.rotation.z = 2.4 + Math.sin(n.phase) * 0.5;
         n.armR.rotation.z = -2.4 - Math.sin(n.phase) * 0.5;
-        n.group.position.y = Math.abs(Math.sin(n.phase * 0.7)) * 0.45;
+        n.group.position.y = n.originY + Math.abs(Math.sin(n.phase * 0.7)) * 0.45;
       } else {
         n.walkAngle += dt * 0.35;
         n.group.position.x = n.originX + Math.cos(n.walkAngle) * 4.5;
         n.group.position.z = n.originZ + Math.sin(n.walkAngle) * 4.5;
         n.group.rotation.y = -n.walkAngle;
       }
-      if (n.bubble) {
-        n.bubble.visible = Math.sin(worldTime * 0.9 + n.phase * 0.1) > 0.35;
-      }
+      if (n.bubble) n.bubble.visible = Math.sin(worldTime * 0.9 + n.phase * 0.1) > 0.35;
     }
   }
 
-  // ==================== 14. HUD, VFX & UI FUNCTIONS ====================
+  // ==================== 14. UI, LOBBY & PAUSE CONTROLS ====================
   function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    const ms = Math.floor((sec % 1) * 100);
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60), ms = Math.floor((sec % 1) * 100);
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
   }
 
-  function updateHUD() {
-    document.getElementById('hud-timer').textContent = formatTime(STATE.timer);
-    document.getElementById('hud-falls').textContent = STATE.falls;
-
-    if (players[0]) {
-      const p1 = players[0];
-      const alt1 = Math.max(0, Math.floor(p1.pos.y));
-      document.getElementById('hud-p1-name').textContent = `P1 • ${p1.char.name.toUpperCase()}`;
-      document.getElementById('hud-p1-alt').textContent = `${alt1}m`;
-      document.getElementById('hud-p1-dash').style.width = `${Math.max(0, (1 - p1.dashCooldown / 1.35) * 100)}%`;
-      document.getElementById('hud-p1-cp').textContent = `CP: ${checkpoints[p1.checkpointIdx]?.name.split(':')[0] || 'HUB'}`;
-      document.getElementById('alt-bar-p1').style.height = `${Math.min(100, (alt1 / 360) * 100)}%`;
-      document.getElementById('hud-zone-short').textContent = `${checkpoints[p1.checkpointIdx]?.name.split(':')[0] || 'HUB'} (${alt1}m)`;
-    }
-
-    if (players[1]) {
-      const p2 = players[1];
-      const alt2 = Math.max(0, Math.floor(p2.pos.y));
-      document.getElementById('hud-p2-name').textContent = `P2 • ${p2.char.name.toUpperCase()}`;
-      document.getElementById('hud-p2-alt').textContent = `${alt2}m`;
-      document.getElementById('hud-p2-dash').style.width = `${Math.max(0, (1 - p2.dashCooldown / 1.35) * 100)}%`;
-      document.getElementById('hud-p2-cp').textContent = `CP: ${checkpoints[p2.checkpointIdx]?.name.split(':')[0] || 'HUB'}`;
-      const m2 = document.getElementById('alt-marker-p2');
-      m2.style.bottom = `${Math.min(98, (alt2 / 360) * 100)}%`;
-    }
-  }
-
   let speedLineTimeout = null;
-  function showSpeedLines(durationSec) {
+  function showSpeedLines(sec) {
     const el = document.getElementById('speed-lines');
     el.style.opacity = '1';
     clearTimeout(speedLineTimeout);
-    speedLineTimeout = setTimeout(() => { el.style.opacity = '0'; }, durationSec * 1000);
+    speedLineTimeout = setTimeout(() => { el.style.opacity = '0'; }, sec * 1000);
   }
 
   function triggerImpactFlash() {
     const el = document.getElementById('impact-flash');
     el.style.opacity = '1';
-    setTimeout(() => { el.style.opacity = '0'; }, 280);
+    setTimeout(() => { el.style.opacity = '0'; }, 260);
   }
 
   function showZoneBanner(sub, title) {
@@ -2070,14 +1999,14 @@
     STATE.screen = 'VICTORY';
     AudioEngine.playSFX('victory');
     triggerImpactFlash();
-    document.getElementById('victory-winner').textContent = `P${winner.index + 1} • ${winner.char.name.toUpperCase()} CONQUERED THE 360M CROWN SHRINE!`;
+    document.getElementById('victory-winner').textContent = `P${winner.index + 1} • ${winner.char.name.toUpperCase()} CONQUERED HANAMI WORLD!`;
     document.getElementById('victory-time').textContent = formatTime(STATE.timer);
-    document.getElementById('victory-falls').textContent = STATE.falls;
+    document.getElementById('victory-coins').textContent = `🌸 ${STATE.coins}`;
     document.getElementById('victory-overlay').classList.remove('hidden');
 
     if (STATE.bestTime === null || STATE.timer < STATE.bestTime) {
       STATE.bestTime = STATE.timer;
-      try { localStorage.setItem('hanami_world_best_time', String(STATE.bestTime)); } catch (e) {}
+      try { localStorage.setItem('hanami_world_best_v2', String(STATE.bestTime)); } catch (e) {}
       updateBestTimeBadge();
     }
   }
@@ -2090,7 +2019,6 @@
     }
   }
 
-  // ==================== 15. LOBBY & PAUSE CONTROLS ====================
   function renderCharGrid() {
     const grid = document.getElementById('char-grid');
     grid.innerHTML = '';
@@ -2106,11 +2034,8 @@
       card.className = cls;
       card.onclick = () => {
         AudioEngine.init();
-        if (STATE.mode === '1P' || !STATE.p1Ready) {
-          STATE.p1CharIdx = idx;
-        } else {
-          STATE.p2CharIdx = idx;
-        }
+        if (STATE.mode === '1P' || !STATE.p1Ready) STATE.p1CharIdx = idx;
+        else STATE.p2CharIdx = idx;
         renderCharGrid();
       };
       card.innerHTML = `
@@ -2128,43 +2053,49 @@
       grid.appendChild(card);
     });
 
-    const p1b = document.getElementById('p1-ready-badge');
+    document.getElementById('p1-ready-badge').textContent = `P1: ${CHARACTERS[STATE.p1CharIdx].name.toUpperCase()} ${STATE.p1Ready ? '(READY!)' : ''}`;
     const p2b = document.getElementById('p2-ready-badge');
-    p1b.textContent = `P1: ${CHARACTERS[STATE.p1CharIdx].name.toUpperCase()} ${STATE.p1Ready ? '(READY!)' : ''}`;
-    if (STATE.mode === '1P') {
-      p2b.classList.add('hidden');
-    } else {
+    if (STATE.mode === '1P') p2b.classList.add('hidden');
+    else {
       p2b.classList.remove('hidden');
       p2b.textContent = `P2: ${CHARACTERS[STATE.p2CharIdx].name.toUpperCase()} ${STATE.p2Ready ? '(READY!)' : ''}`;
     }
   }
 
   function setGameMode(m) {
-    STATE.mode = m;
-    STATE.p1Ready = false;
-    STATE.p2Ready = false;
-    ['1P', '2P_SPLIT', '2P_SAME'].forEach(k => {
-      document.getElementById(`btn-mode-${k}`).classList.toggle('active', k === m);
-    });
+    STATE.mode = m; STATE.p1Ready = false; STATE.p2Ready = false;
+    ['1P', '2P_SPLIT', '2P_SAME'].forEach(k => document.getElementById(`btn-mode-${k}`).classList.toggle('active', k === m));
     renderCharGrid();
   }
 
   function setDifficulty(d) {
     STATE.difficulty = d;
-    ['BRUTAL', 'IMPOSSIBLE'].forEach(k => {
-      document.getElementById(`btn-diff-${k}`).classList.toggle('active', k === d);
-    });
+    ['FUN', 'PRO'].forEach(k => document.getElementById(`btn-diff-${k}`).classList.toggle('active', k === d));
+  }
+
+  function setDifficultyLive(d) {
+    setDifficulty(d);
+    updateHUDVisibility();
   }
 
   function updateHUDVisibility() {
-    document.getElementById('split-divider').style.display = (STATE.screen === 'PLAYING' && STATE.mode === '2P_SPLIT') ? 'block' : 'none';
+    const isSplit = STATE.mode === '2P_SPLIT';
+    document.getElementById('split-divider').style.display = (STATE.screen === 'PLAYING' && isSplit) ? 'block' : 'none';
     document.getElementById('hud-p2').classList.toggle('hidden', STATE.mode === '1P');
-    document.getElementById('alt-marker-p2').classList.toggle('hidden', STATE.mode === '1P');
     document.getElementById('tether-hint').classList.toggle('hidden', STATE.mode !== '2P_SAME');
+
+    // Position P1 Compass at 25% in Split-Screen, 50% otherwise
+    const cp1 = document.getElementById('compass-p1');
+    cp1.style.left = isSplit ? '25%' : '50%';
+    document.getElementById('compass-p2').classList.toggle('hidden', !isSplit);
 
     ['1P', '2P_SPLIT', '2P_SAME'].forEach(k => {
       const b = document.getElementById(`pause-mode-${k}`);
       if (b) b.classList.toggle('active', k === STATE.mode);
+    });
+    ['FUN', 'PRO'].forEach(k => {
+      const b = document.getElementById(`pause-diff-${k}`);
+      if (b) b.classList.toggle('active', k === STATE.difficulty);
     });
   }
 
@@ -2172,16 +2103,23 @@
     AudioEngine.init();
     STATE.screen = 'PLAYING';
     STATE.timer = 0;
-    STATE.falls = 0;
+    STATE.coins = 0;
+    STATE.freeRoam = false;
+    coins.forEach(c => { c.collected = false; c.mesh.visible = true; });
     document.getElementById('lobby-screen').classList.add('hidden');
     document.getElementById('victory-overlay').classList.add('hidden');
     document.getElementById('hud-overlay').classList.remove('hidden');
     spawnPlayers();
-    showZoneBanner('NEO-SAKURA SKYLINE', 'HANAMI OPEN CITY HUB');
+    showZoneBanner('FOLLOW THE GREEN ARROWS ▶', 'HEAD THROUGH THE START GATE!');
   }
 
-  function restartRun() {
-    startGame();
+  function restartRun() { startGame(); }
+
+  function continueFreeRoam() {
+    STATE.freeRoam = true;
+    STATE.screen = 'PLAYING';
+    document.getElementById('victory-overlay').classList.add('hidden');
+    showZoneBanner('OPEN CITY EXPLORATION', 'FREE ROAM MODE');
   }
 
   function togglePause() {
@@ -2199,9 +2137,7 @@
   function switchModeLive(m) {
     STATE.mode = m;
     if (m === '1P' && players.length > 1) {
-      scene.remove(players[1].root);
-      scene.remove(players[1].shadowReticle);
-      players.pop();
+      scene.remove(players[1].root); scene.remove(players[1].shadowReticle); players.pop();
     } else if (m !== '1P' && players.length === 1) {
       const p2 = createPlayer(1, STATE.p2CharIdx);
       p2.pos.copy(players[0].pos).add(new THREE.Vector3(2, 1, 0));
@@ -2211,35 +2147,45 @@
     updateHUDVisibility();
   }
 
-  function warpToZone(zIdx) {
-    const cp = checkpoints[zIdx] || checkpoints[0];
+  function warpToStart() {
     players.forEach((p, idx) => {
-      p.checkpointIdx = cp.id;
-      p.pos.set(cp.x + (idx === 0 ? -1.4 : 1.4), cp.y + 1.5, cp.z);
+      p.checkpointIdx = 0;
+      p.pos.set(idx === 0 ? -2.0 : 2.0, 1.5, 2);
       p.vel.set(0, 0, 0);
     });
     togglePause();
-    showZoneBanner('FAST TRAVEL', cp.name);
+    showZoneBanner('BACK AT PLAZA', 'START — COURSE ENTRANCE ▶');
+  }
+
+  function respawnAllAtCheckpoint() {
+    players.forEach(p => respawnPlayer(p));
+    togglePause();
   }
 
   function toggleMusic() {
     STATE.musicEnabled = !STATE.musicEnabled;
-    const btn = document.getElementById('btn-toggle-music');
-    btn.textContent = `MUSIC: ${STATE.musicEnabled ? 'ON' : 'OFF'}`;
-    btn.classList.toggle('active', STATE.musicEnabled);
+    const b = document.getElementById('btn-toggle-music');
+    b.textContent = `MUSIC: ${STATE.musicEnabled ? 'ON' : 'OFF'}`;
+    b.classList.toggle('active', STATE.musicEnabled);
   }
 
   function toggleSFX() {
     STATE.sfxEnabled = !STATE.sfxEnabled;
-    const btn = document.getElementById('btn-toggle-sfx');
-    btn.textContent = `SFX: ${STATE.sfxEnabled ? 'ON' : 'OFF'}`;
-    btn.classList.toggle('active', STATE.sfxEnabled);
+    const b = document.getElementById('btn-toggle-sfx');
+    b.textContent = `SFX: ${STATE.sfxEnabled ? 'ON' : 'OFF'}`;
+    b.classList.toggle('active', STATE.sfxEnabled);
+  }
+
+  function toggleTouchUI() {
+    STATE.touchEnabled = !STATE.touchEnabled;
+    document.getElementById('mobile-controls').classList.toggle('hidden', !STATE.touchEnabled);
+    const b = document.getElementById('btn-toggle-touch');
+    b.textContent = `TOUCH: ${STATE.touchEnabled ? 'ON' : 'OFF'}`;
+    b.classList.toggle('active', STATE.touchEnabled);
   }
 
   function returnToLobby() {
-    STATE.screen = 'LOBBY';
-    STATE.p1Ready = false;
-    STATE.p2Ready = false;
+    STATE.screen = 'LOBBY'; STATE.p1Ready = false; STATE.p2Ready = false;
     clearPlayers();
     document.getElementById('pause-menu').classList.add('hidden');
     document.getElementById('victory-overlay').classList.add('hidden');
@@ -2249,47 +2195,34 @@
     renderCharGrid();
   }
 
-  // ==================== 16. EVENT LISTENERS & MAIN LOOP ====================
-  function onResize() {
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  }
+  // ==================== 15. EVENT LISTENERS & MAIN LOOP ====================
+  function onResize() { renderer.setSize(window.innerWidth, window.innerHeight); }
 
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
-    if (e.code === 'Escape' && (STATE.screen === 'PLAYING' || STATE.screen === 'PAUSED')) {
-      togglePause();
-    }
+    if (e.code === 'Escape' && (STATE.screen === 'PLAYING' || STATE.screen === 'PAUSED')) togglePause();
   });
   window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-  // Mouse Drag Camera Rotation for P1
   window.addEventListener('mousedown', e => {
-    if (STATE.screen === 'PLAYING') {
-      mouseDragging = true;
-      lastMouseX = e.clientX; lastMouseY = e.clientY;
-    }
+    if (STATE.screen === 'PLAYING') { mouseDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY; }
   });
   window.addEventListener('mouseup', () => { mouseDragging = false; });
   window.addEventListener('mousemove', e => {
     if (mouseDragging && players[0] && STATE.mode !== '2P_SAME') {
-      const dx = e.clientX - lastMouseX;
-      const dy = e.clientY - lastMouseY;
+      players[0].camYaw -= (e.clientX - lastMouseX) * 0.006;
+      players[0].camPitch = Math.max(0.08, Math.min(1.1, players[0].camPitch + (e.clientY - lastMouseY) * 0.005));
       lastMouseX = e.clientX; lastMouseY = e.clientY;
-      players[0].camYaw -= dx * 0.006;
-      players[0].camPitch = Math.max(0.08, Math.min(1.15, players[0].camPitch + dy * 0.005));
     }
   });
 
-  // Mobile Touch Controls Setup
   function setupTouchControls() {
-    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      document.getElementById('mobile-controls').classList.remove('hidden');
-      document.querySelectorAll('[data-touch]').forEach(btn => {
-        const key = btn.getAttribute('data-touch');
-        btn.addEventListener('touchstart', e => { e.preventDefault(); touchState[key] = true; });
-        btn.addEventListener('touchend', e => { e.preventDefault(); touchState[key] = false; });
-      });
-    }
+    document.querySelectorAll('[data-touch]').forEach(btn => {
+      const k = btn.getAttribute('data-touch');
+      btn.addEventListener('touchstart', e => { e.preventDefault(); touchState[k] = true; });
+      btn.addEventListener('touchend', e => { e.preventDefault(); touchState[k] = false; });
+    });
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) toggleTouchUI();
   }
 
   function animate() {
